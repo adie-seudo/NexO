@@ -668,12 +668,33 @@ document.addEventListener("DOMContentLoaded", () => {
   initGetStartedScroll();
 });
 
-// Scroll smoothly to Login Section when "Get Started" is clicked
+// Scroll smoothly to Login Section when "Get Started" or "Sign In" is clicked
 function initGetStartedScroll() {
   const getStartedBtn = document.getElementById("get-started-btn");
   if (getStartedBtn && !getStartedBtn.dataset.bound) {
     getStartedBtn.dataset.bound = "true";
     getStartedBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const authScreen = document.getElementById("auth-screen");
+      const focusEmailInput = document.getElementById("email");
+
+      if (authScreen) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => {
+          if (focusEmailInput) {
+            focusEmailInput.focus({ preventScroll: true });
+          }
+        }, 550);
+      } else {
+        window.location.href = "index.html#focus-login";
+      }
+    });
+  }
+
+  const bottomLoginLink = document.getElementById("bottom-login-link");
+  if (bottomLoginLink && !bottomLoginLink.dataset.bound) {
+    bottomLoginLink.dataset.bound = "true";
+    bottomLoginLink.addEventListener("click", (e) => {
       e.preventDefault();
       const authScreen = document.getElementById("auth-screen");
       const focusEmailInput = document.getElementById("email");

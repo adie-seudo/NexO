@@ -263,100 +263,358 @@
     </aside>
   </section>
 
-  <!-- 2. MAIN CONTENT -->
-  <main class="landing-page">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <span class="text-caption text-purple">Student Scholarship</span>
-      <h1>Centralized Platform for Student Scholarships</h1>
-      <p class="hero-description">
-        Connects verified students with local, private, and institutional
-        scholarship providers.
-      </p>
-      <button class="btn btn-primary" id="get-started-btn">Get Started</button>
-    </section>
-
-    <!-- 3. WHY CHOOSE NEXO SECTION -->
-    <section class="features-section">
-      <h2 class="section-title">Why Choose NEXO?</h2>
-
-      <div class="feature-cards">
-        <!-- Card 1 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <!-- Replace with your actual icon file path -->
-            <img
-              src="assets/no-more-physical-queues-icon.png"
-              alt="No queues icon"
-            />
-          </div>
-          <div class="feature-text">
-            <h3>No More Physical Queues</h3>
-            <p>Apply directly online without waiting in long campus lines.</p>
-          </div>
+  <!-- ==========================================
+       2. MODERN LANDING PAGE & ADVERTISING SHOWCASE
+       ========================================== -->
+  <main class="landing-page nexo-modern-landing">
+    <!-- SECTION 1: HERO & VALUE PROPOSITION BANNER -->
+    <section class="nexo-hero-banner" aria-label="NEXO Platform Overview">
+      <div class="nexo-hero-content">
+        <!-- Live Badge -->
+        <div class="nexo-pill-badge">
+          <span class="nexo-live-dot" aria-hidden="true"></span>
+          <span>Batangas State University &bull; Digital Scholarship Exchange</span>
         </div>
 
-        <!-- Card 2 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <img
-              src="assets/exclusive-access-icon.png"
-              alt="Exclusive access icon"
-            />
-          </div>
-          <div class="feature-text">
-            <h3>Exclusive Access</h3>
-            <p>Tailored scholarship opportunities for verified students.</p>
-          </div>
+        <!-- Main Headline -->
+        <h1 class="nexo-hero-heading">
+          Say Goodbye to Campus Queues.<br />
+          <span class="nexo-gradient-text">Verified Scholarships. Delivered Digitally.</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="nexo-hero-subheading">
+          NEXO bridges BatStateU Red Spartans and verified scholarship benefactors — replacing physical lines, paper waste, and missed deadlines with an instant, transparent digital application pipeline.
+        </p>
+
+        <!-- Primary Dual-CTA Actions -->
+        <div class="nexo-hero-actions">
+          <a href="register.html" class="btn btn-primary nexo-hero-btn nexo-btn-student" id="hero-student-cta">
+            <img src="assets/human-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+            <span>Apply as Student</span>
+          </a>
+          <a href="provider-setup.html" class="btn btn-secondary nexo-hero-btn nexo-btn-provider" id="hero-provider-cta">
+            <img src="assets/organization-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+            <span>Partner as Provider</span>
+          </a>
+          <button type="button" class="nexo-scroll-login-btn" id="get-started-btn">
+            <span>Already registered? Sign In &uarr;</span>
+          </button>
         </div>
 
-        <!-- Card 3 -->
-        <div class="feature-card">
-          <div class="feature-icon">
-            <img
-              src="assets/real-time-tracking-icon.png"
-              alt="Real-time tracking icon"
-            />
+        <!-- Social Proof & Live Metrics Ribbon -->
+        <div class="nexo-stats-ribbon">
+          <div class="nexo-stat-card">
+            <div class="nexo-stat-value">100%</div>
+            <div class="nexo-stat-label">Paperless Submission</div>
+            <div class="nexo-stat-desc">Zero office queues or paper forms</div>
           </div>
-          <div class="feature-text">
-            <h3>Real-Time Tracking</h3>
-            <p>
-              Track your application status live from submission to approval.
-            </p>
+          <div class="nexo-stat-card">
+            <div class="nexo-stat-value">.edu.ph</div>
+            <div class="nexo-stat-label">Institutional Auth</div>
+            <div class="nexo-stat-desc">Guaranteed Red Spartan identity verification</div>
+          </div>
+          <div class="nexo-stat-card">
+            <div class="nexo-stat-value">Live Quotas</div>
+            <div class="nexo-stat-label">Slot Protection</div>
+            <div class="nexo-stat-desc">Transparent caps prevent wasted effort</div>
+          </div>
+          <div class="nexo-stat-card">
+            <div class="nexo-stat-value">24/7</div>
+            <div class="nexo-stat-label">Status Tracking</div>
+            <div class="nexo-stat-desc">Submitted &bull; Under Review &bull; Approved</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. WHO IS THIS FOR SECTION -->
-    <section class="audience-section">
-      <h2 class="section-title">Who Is This For?</h2>
+    <!-- SECTION 2: THE REALITY CHECK (THE PROBLEM WE ARE SOLVING) -->
+    <section class="nexo-problem-section" aria-label="The Problem We Are Solving">
+      <div class="nexo-section-header">
+        <span class="nexo-section-eyebrow">The Problem We Are Solving</span>
+        <h2 class="nexo-section-title">The Traditional Campus Grind vs. The NEXO Standard</h2>
+        <p class="nexo-section-subtitle">
+          Applying for collegiate financial aid shouldn't require losing entire school days in line or missing opportunities due to outdated bulletin boards.
+        </p>
+      </div>
 
-      <div class="audience-cards">
-        <!-- Student Card -->
-        <div class="audience-card">
-          <span class="badge badge-purple">Verified Student</span>
-          <h3>Verified Students</h3>
-          <p>Track your application status live from submission to approval.</p>
+      <div class="nexo-compare-grid">
+        <!-- Card 1: The Old Manual Way -->
+        <div class="nexo-compare-card is-old-way">
+          <div class="nexo-compare-badge old-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>The Traditional Paper Process</span>
+          </div>
+          <h3 class="nexo-compare-card-title">Manual, Fragmented &amp; High-Stress</h3>
+          <ul class="nexo-compare-list">
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker red-marker">&times;</span>
+              <div>
+                <strong>Exhausting Campus Queues:</strong>
+                <p>Standing for hours outside the scholarship office under the sun just to submit stapled folders.</p>
+              </div>
+            </li>
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker red-marker">&times;</span>
+              <div>
+                <strong>Missed Grant Opportunities:</strong>
+                <p>Discovering programs only after physical bulletin board notices are already expired or filled.</p>
+              </div>
+            </li>
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker red-marker">&times;</span>
+              <div>
+                <strong>Heavy Manual Processing:</strong>
+                <p>Providers drowning in banker boxes of paper forms, risking lost documents and weeks of validation delay.</p>
+              </div>
+            </li>
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker red-marker">&times;</span>
+              <div>
+                <strong>The "Status Unknown" Void:</strong>
+                <p>No visibility into whether applications were received, under review, or declined.</p>
+              </div>
+            </li>
+          </ul>
         </div>
 
-        <!-- Provider Card -->
-        <div class="audience-card">
-          <span class="badge badge-purple">Provider Shell</span>
-          <h3>Scholarship Providers</h3>
-          <p>
-            Review applicants, manage grants, and track distribution analytics.
+        <!-- Card 2: The NEXO Modern Way -->
+        <div class="nexo-compare-card is-new-way">
+          <div class="nexo-compare-badge new-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>The NEXO Digital Workflow</span>
+          </div>
+          <h3 class="nexo-compare-card-title">Paperless, Transparent &amp; Instant</h3>
+          <ul class="nexo-compare-list">
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker green-marker">&check;</span>
+              <div>
+                <strong>One-Tap Online Submissions:</strong>
+                <p>Upload digital PDF credentials from your phone or laptop in under 3 minutes.</p>
+              </div>
+            </li>
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker green-marker">&check;</span>
+              <div>
+                <strong>Live Deadlines &amp; Automated Quotas:</strong>
+                <p>Real-time capacity counters lock automatically when filled, guaranteeing no effort is ever wasted.</p>
+              </div>
+            </li>
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker green-marker">&check;</span>
+              <div>
+                <strong>Centralized Provider Review Hub:</strong>
+                <p>Sponsors inspect credentials, request follow-up documents, and disburse decisions in one digital console.</p>
+              </div>
+            </li>
+            <li class="nexo-compare-item">
+              <span class="nexo-compare-marker green-marker">&check;</span>
+              <div>
+                <strong>Instant Stage Notifications:</strong>
+                <p>Track your progression live from <em>Submitted</em> to <em>Under Review</em> to <em>Approved</em>.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DUAL-SIDED VALUE TRACK (ENGAGING STUDENTS & PROVIDERS) -->
+    <section class="nexo-tracks-section" aria-label="Platform Opportunities for Students and Providers">
+      <div class="nexo-section-header">
+        <span class="nexo-section-eyebrow">Built for Both Sides of Financial Aid</span>
+        <h2 class="nexo-section-title">Empowering Red Spartans. Equipping Scholarship Providers.</h2>
+        <p class="nexo-section-subtitle">
+          A balanced ecosystem designed to make educational assistance seamless for scholars and effortless for institutions.
+        </p>
+      </div>
+
+      <div class="nexo-tracks-grid">
+        <!-- Track 1: Red Spartan Students -->
+        <div class="nexo-track-card track-student">
+          <div class="nexo-track-header">
+            <div class="nexo-track-icon-box">
+              <img src="assets/human-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
+            </div>
+            <span class="nexo-track-pill pill-purple">For Verified Students</span>
+          </div>
+
+          <h3 class="nexo-track-title">Fund Your College Education Without the Administrative Headache</h3>
+          <p class="nexo-track-lead">
+            Access curated institutional, LGU, and corporate scholarships built specifically for your campus and academic standing.
+          </p>
+
+          <ul class="nexo-track-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Pre-Validated Profile:</strong> One-time setup with your verified <code>.edu.ph</code> student identity.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Digital Drop-Box:</strong> Securely attach Certificate of Registration (COR), grades, and IDs online.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Live Applicant Tracker:</strong> Follow your application review status and view follow-up requirements instantly.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>100% Free Forever:</strong> Zero hidden fees, service charges, or subscription paywalls for students.</span>
+            </li>
+          </ul>
+
+          <div class="nexo-track-footer">
+            <a href="register.html" class="btn btn-primary full-width-btn" id="track-student-reg">
+              Create Student Account &rarr;
+            </a>
+            <span class="nexo-track-hint">Exclusively for BatStateU &amp; verified collegiate students</span>
+          </div>
+        </div>
+
+        <!-- Track 2: Scholarship Providers -->
+        <div class="nexo-track-card track-provider">
+          <div class="nexo-track-header">
+            <div class="nexo-track-icon-box">
+              <img src="assets/organization-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
+            </div>
+            <span class="nexo-track-pill pill-green">For LGUs, Foundations &amp; Sponsors</span>
+          </div>
+
+          <h3 class="nexo-track-title">Distribute Financial Aid with Maximum Precision &amp; Zero Paperwork</h3>
+          <p class="nexo-track-lead">
+            Modernize your scholarship grant delivery with custom eligibility filters, automated quota protection, and digital PDF review.
+          </p>
+
+          <ul class="nexo-track-features">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Custom Grant Publishing:</strong> Define specific courses, grade cutoffs, applicant caps, and deadlines in minutes.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Unified Review Console:</strong> Screen applicant profiles, inspect submitted PDFs, and manage decision queues.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Automated Quota Enforcement:</strong> The portal flags and locks full scholarships so review queues never overload.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Follow-Up Requirements:</strong> Request additional proof or documents from applicants directly through the platform.</span>
+            </li>
+          </ul>
+
+          <div class="nexo-track-footer">
+            <a href="provider-setup.html" class="btn btn-secondary full-width-btn" id="track-provider-reg">
+              Onboard as Provider Client &rarr;
+            </a>
+            <span class="nexo-track-hint">Open to municipal LGUs, NGOs, foundations &amp; alumni groups</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STEP-BY-STEP PROCESS ("HOW NEXO WORKS") -->
+    <section class="nexo-steps-section" aria-label="How NEXO Works">
+      <div class="nexo-section-header">
+        <span class="nexo-section-eyebrow">Simple, Transparent &amp; Fast</span>
+        <h2 class="nexo-section-title">How NEXO Works in 3 Simple Steps</h2>
+        <p class="nexo-section-subtitle">
+          From scholarship discovery to final grant decision in a seamless digital experience.
+        </p>
+      </div>
+
+      <div class="nexo-steps-grid">
+        <div class="nexo-step-card">
+          <div class="nexo-step-number">01</div>
+          <h3 class="nexo-step-title">Verify &amp; Create Profile</h3>
+          <p class="nexo-step-text">
+            Students sign up with their verified university email (.edu.ph); providers establish verified organizational accounts.
+          </p>
+        </div>
+
+        <div class="nexo-step-card">
+          <div class="nexo-step-number">02</div>
+          <h3 class="nexo-step-title">Match, Check Quota &amp; Submit</h3>
+          <p class="nexo-step-text">
+            Explore ongoing scholarship programs, check live remaining slots, and attach required documents into the digital drop-box.
+          </p>
+        </div>
+
+        <div class="nexo-step-card">
+          <div class="nexo-step-number">03</div>
+          <h3 class="nexo-step-title">Review &amp; Receive Decisions</h3>
+          <p class="nexo-step-text">
+            Providers screen digital submissions and issue one-click decisions; students track status live with zero campus line waiting.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 5. BOTTOM CTA SECTION -->
-    <section class="cta-section">
-      <h2>Ready to get started?</h2>
-      <button type="button" class="btn cta-btn" id="bottom-register-btn">
-        Register Now
-      </button>
+    <!-- SECTION 5: ACADEMIC CONTEXT & CREDIBILITY (BATANGAS STATE UNIVERSITY CICS) -->
+    <section class="nexo-academic-section" aria-label="Academic Context and University Credibility">
+      <div class="nexo-academic-card">
+        <div class="nexo-academic-header">
+          <div class="nexo-inst-logo-wrap">
+            <img src="assets/logo.png" alt="BatStateU CICS NEXO Logo" class="nexo-academic-logo" />
+          </div>
+          <div>
+            <span class="nexo-academic-tag">Institutional Academic Capstone Innovation</span>
+            <h3 class="nexo-academic-university">Batangas State University &bull; The National Engineering University</h3>
+            <p class="nexo-academic-campus">Alangilan Campus &bull; Batangas City, Philippines</p>
+          </div>
+        </div>
+
+        <div class="nexo-academic-body">
+          <p class="nexo-academic-statement">
+            NEXO is engineered by 3rd-year <strong>Bachelor of Science in Information Technology (BSIT)</strong> students specializing in <strong>Service Management</strong> at the <strong>College of Informatics and Computing Sciences (CICS)</strong>. Developed as a capstone initiative for <strong>IT-314: Web Systems and Technologies</strong> (Academic Year 2026–2027), NEXO addresses systemic campus friction by turning paper queues and administrative delays into an inclusive, transparent digital reality.
+          </p>
+        </div>
+
+        <div class="nexo-academic-badges">
+          <span class="nexo-academic-badge">3rd Year BSIT &bull; Service Management</span>
+          <span class="nexo-academic-badge">CICS Alangilan Campus</span>
+          <span class="nexo-academic-badge">IT-314 Web Systems &amp; Technologies Final Requirement</span>
+          <span class="nexo-academic-badge">Academic Year 2026&ndash;2027</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: HIGH-CONVERTING CLOSING ADVERTISING CTA -->
+    <section class="nexo-closing-cta" aria-label="Get Started with NEXO">
+      <div class="nexo-cta-inner">
+        <span class="nexo-cta-eyebrow">Ready to Modernize Your Scholarship Journey?</span>
+        <h2 class="nexo-cta-heading">Stop Standing in Line. Start Your Application Today.</h2>
+        <p class="nexo-cta-subhead">
+          Join hundreds of Batangas State University Red Spartans and leading scholarship benefactors building a faster, fairer financial aid ecosystem.
+        </p>
+
+        <div class="nexo-cta-actions">
+          <button type="button" class="btn btn-primary nexo-cta-primary-btn" id="bottom-register-btn">
+            <img src="assets/register-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+            <span>Create Your Account</span>
+          </button>
+          <a href="provider-setup.html" class="btn btn-secondary nexo-cta-secondary-btn" id="bottom-provider-reg">
+            <img src="assets/organization-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+            <span>Become a Provider Client</span>
+          </a>
+        </div>
+
+        <div class="nexo-cta-reassurances">
+          <span class="nexo-cta-reassurance-item">&check; No more campus queueing</span>
+          <span class="nexo-cta-reassurance-item">&check; 100% Free for Red Spartan students</span>
+          <span class="nexo-cta-reassurance-item">&check; Real-time status notifications</span>
+        </div>
+
+        <p class="nexo-cta-signin-link-wrap">
+          Already registered? <a href="#auth-screen" id="bottom-login-link">Sign In to Your Dashboard &uarr;</a>
+        </p>
+      </div>
     </section>
   </main>
 

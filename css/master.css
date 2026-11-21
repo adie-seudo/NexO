@@ -929,12 +929,6 @@ body.dark-theme .theme-toggle {
 /* ==========================================
    7. PAGE LAYOUTS & CARDS
    ========================================== */
-.landing-page {
-  padding: 96px 20px 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
 .about-page {
   padding: 72px 20px 32px 20px;
   display: flex;
@@ -944,13 +938,6 @@ body.dark-theme .theme-toggle {
   margin: 0 auto;
   box-sizing: border-box;
 }
-.about-card p {
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-.hero-section,
-.feature-card,
-.audience-card,
 .about-card {
   background: var(--bg-card);
   border-radius: var(--radius-md);
@@ -962,18 +949,750 @@ body.dark-theme .theme-toggle {
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
 }
-.hero-section {
-  padding: 40px 24px;
+.about-card p {
+  line-height: 1.65;
+  color: var(--text-secondary);
 }
-.hero-section h1 {
+
+/* ==========================================
+   7B. MODERN NEXO LANDING PAGE SYSTEM
+   ========================================== */
+.landing-page {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 36px 16px 64px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* SECTION 1: HERO & VALUE PROPOSITION */
+.nexo-hero-banner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 0 10px 0;
+  box-sizing: border-box;
+}
+.nexo-hero-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.nexo-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--text-brand);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  margin-bottom: 20px;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.4;
+}
+.nexo-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: nexo-pulse-dot 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes nexo-pulse-dot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.nexo-hero-heading {
+  font-size: clamp(27px, 4.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  text-align: center;
+  max-width: 880px;
+}
+.nexo-gradient-text {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 40%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+.nexo-hero-subheading {
+  font-size: clamp(14.5px, 1.8vw, 17px);
+  line-height: 1.62;
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin: 0 auto 28px auto;
+  text-align: center;
+}
+.nexo-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 28px;
+}
+.nexo-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 99px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+.nexo-hero-btn:hover {
+  transform: translateY(-2px);
+}
+.nexo-btn-student {
+  background: var(--purple-700);
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(127, 86, 217, 0.3);
+}
+.nexo-btn-student:hover {
+  background: var(--purple-800);
+  box-shadow: 0 6px 22px rgba(127, 86, 217, 0.4);
+}
+.nexo-btn-provider {
+  background: var(--bg-surface);
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+}
+.nexo-btn-provider:hover {
+  border-color: var(--purple-600);
+  background: rgba(139, 92, 246, 0.08);
+}
+.nexo-btn-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.nexo-scroll-login-btn,
+#get-started-btn.nexo-scroll-login-btn {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text-muted) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  padding: 8px 14px !important;
+  transition: color 0.15s ease !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+.nexo-scroll-login-btn:hover,
+#get-started-btn.nexo-scroll-login-btn:hover {
+  color: var(--text-brand) !important;
+}
+
+/* STATS RIBBON */
+.nexo-stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 960px;
+  margin-top: 8px;
+}
+.nexo-stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nexo-stat-card:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  transform: translateY(-2px);
+}
+.nexo-stat-value {
+  font-size: clamp(20px, 2.5vw, 24px);
+  font-weight: 800;
+  color: #8b5cf6;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.nexo-stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+.nexo-stat-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+/* SECTION HEADERS */
+.nexo-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 32px auto;
+  width: 100%;
+}
+.nexo-section-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #8b5cf6;
+  margin-bottom: 8px;
+}
+.nexo-section-title {
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.28;
+  margin-bottom: 12px;
+  letter-spacing: -0.015em;
+}
+.nexo-section-subtitle {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* SECTION 2: PROBLEM COMPARISON */
+.nexo-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+}
+.nexo-compare-card {
+  background: var(--bg-surface);
+  border-radius: 20px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.nexo-compare-card.is-old-way {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.nexo-compare-card.is-new-way {
+  border: 1px solid rgba(139, 92, 246, 0.38);
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.1);
+}
+.nexo-compare-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 14px;
+  align-self: flex-start;
+}
+.nexo-compare-badge.old-badge {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.nexo-compare-badge.new-badge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.nexo-compare-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  line-height: 1.35;
+}
+.nexo-compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nexo-compare-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.nexo-compare-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.nexo-compare-marker.red-marker {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+}
+.nexo-compare-marker.green-marker {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+.nexo-compare-item strong {
+  font-size: 14px;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 2px;
+}
+.nexo-compare-item p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* SECTION 3: DUAL-SIDED VALUE TRACKS */
+.nexo-tracks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+}
+.nexo-track-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nexo-track-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: var(--shadow-md);
+}
+.nexo-track-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.nexo-track-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nexo-track-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.nexo-track-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.nexo-track-pill.pill-purple {
+  background: rgba(139, 92, 246, 0.12);
+  color: #8b5cf6;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.nexo-track-pill.pill-green {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.nexo-track-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.32;
+  margin-bottom: 10px;
+}
+.nexo-track-lead {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+.nexo-track-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nexo-track-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.nexo-track-features li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.nexo-track-features li strong {
   color: var(--text-primary);
 }
-.landing-page {
-  padding-top: 0 !important;
-  margin-top: 0 !important;
+.nexo-track-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.hero-section {
-  margin-top: 30px !important;
+.full-width-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+.full-width-btn:hover {
+  transform: translateY(-2px);
+}
+.nexo-track-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* SECTION 4: STEP-BY-STEP FLOW */
+.nexo-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  width: 100%;
+}
+.nexo-step-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nexo-step-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+.nexo-step-number {
+  font-size: 26px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.nexo-step-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+.nexo-step-text {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* SECTION 5: ACADEMIC CONTEXT */
+.nexo-academic-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  border-radius: 20px;
+  padding: 28px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.nexo-academic-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.nexo-inst-logo-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px;
+}
+.nexo-academic-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.nexo-academic-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #8b5cf6;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: block;
+  margin-bottom: 3px;
+}
+.nexo-academic-university {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 2px 0;
+  line-height: 1.3;
+}
+.nexo-academic-campus {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.nexo-academic-statement {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 0 0 20px 0;
+}
+.nexo-academic-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nexo-academic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* SECTION 6: HIGH-CONVERTING CLOSING CTA */
+.nexo-closing-cta {
+  background: linear-gradient(135deg, #1b0f33 0%, #291550 50%, #150927 100%);
+  border: 1px solid rgba(168, 85, 247, 0.38);
+  border-radius: 24px;
+  padding: 40px 22px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+.nexo-cta-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.nexo-cta-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #d8b4fe;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 14px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+.nexo-cta-heading {
+  font-size: clamp(24px, 3.8vw, 36px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+.nexo-cta-subhead {
+  font-size: clamp(14px, 1.6vw, 16px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 auto 26px auto;
+  max-width: 620px;
+}
+.nexo-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 22px;
+}
+.nexo-cta-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #4a154b !important;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 48px;
+}
+.nexo-cta-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+}
+.nexo-cta-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+.nexo-cta-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+.nexo-cta-reassurances {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.nexo-cta-reassurance-item {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+.nexo-cta-signin-link-wrap {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+.nexo-cta-signin-link-wrap a {
+  color: #d8b4fe;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nexo-cta-signin-link-wrap a:hover {
+  color: #ffffff;
+}
+
+/* ==========================================
+   DESKTOP RESPONSIVE ENHANCEMENTS (Min-width: 860px)
+   ========================================== */
+@media (min-width: 860px) {
+  .landing-page {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 40px 24px 80px 24px !important;
+    gap: 72px !important;
+  }
+  .nexo-stats-ribbon {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .nexo-compare-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .nexo-compare-card {
+    padding: 34px 30px;
+  }
+  .nexo-tracks-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .nexo-track-card {
+    padding: 34px 30px;
+  }
+  .nexo-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .nexo-step-card {
+    padding: 28px 24px;
+  }
+  .nexo-academic-card {
+    padding: 36px 32px;
+  }
+  .nexo-academic-header {
+    margin-bottom: 22px;
+  }
+  .nexo-closing-cta {
+    padding: 54px 40px;
+  }
 }
 
 /* Section 4: Application & Scholarship Cards */
@@ -8195,12 +8914,12 @@ body.dark-theme .skeleton-bone {
      to fit cleanly with a 24px gap before the 68px right rail
      ------------------------------------------------------------- */
   .landing-page {
-    padding: 16px 24px 48px 24px !important;
-    max-width: 100% !important;
+    padding: 32px 24px 80px 24px !important;
+    max-width: 1200px !important;
     width: 100% !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     box-sizing: border-box !important;
-    gap: 32px !important;
+    gap: 64px !important;
   }
 
   .about-page {

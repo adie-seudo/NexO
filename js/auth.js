@@ -26,6 +26,22 @@ function initGetStartedButton() {
       }
     });
   }
+
+  const bottomLoginLink = document.getElementById("bottom-login-link");
+  if (bottomLoginLink && !bottomLoginLink.dataset.boundAuth) {
+    bottomLoginLink.dataset.boundAuth = "true";
+    bottomLoginLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      const authScreen = document.getElementById("auth-screen");
+      const focusEmailInput = document.getElementById("email");
+      if (authScreen) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => {
+          if (focusEmailInput) focusEmailInput.focus({ preventScroll: true });
+        }, 550);
+      }
+    });
+  }
 }
 
 // =========================================
