@@ -894,7 +894,7 @@ function hydrateRoleAwareHeader() {
         <span class="nav-text">About Us</span>
       </a>
 
-      <a href="privacy.html" class="nav-link">
+      <a href="policy.html" class="nav-link">
         <img src="assets/policy-icon.png" alt="Policy" class="nav-icon" onerror="this.style.display='none'" />
         <span class="nav-text">Policy</span>
       </a>
@@ -942,7 +942,7 @@ function hydrateRoleAwareHeader() {
         <span class="nav-text">About Us</span>
       </a>
 
-      <a href="privacy.html" class="nav-link">
+      <a href="policy.html" class="nav-link">
         <img src="assets/policy-icon.png" alt="Policy" class="nav-icon" onerror="this.style.display='none'" />
         <span class="nav-text">Policy</span>
       </a>

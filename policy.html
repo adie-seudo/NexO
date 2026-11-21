@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NEXO | Platform Policies</title>
+    <title>NEXO | Platform Policies &amp; Governance</title>
     <link rel="stylesheet" href="css/master.css" />
     <script>
       (function () {
@@ -19,79 +19,221 @@
     </script>
   </head>
   <body class="dashboard-body">
-    <!-- Header Placeholder: Injects Global Header with Mobile Navigation & Dark Mode -->
+    <!-- 1. GLOBAL HEADER PLACEHOLDER -->
     <div id="header-placeholder"></div>
 
-    <main class="doc-page">
-      <!-- Quick Switcher Banner -->
-      <section class="doc-hero">
-        <div class="doc-academic-tag">
-          <span class="pulse-dot"></span>
-          <span>NEXO Institutional Governance</span>
-        </div>
-        <h1 class="doc-title">Platform Policies &amp; Compliance Hub</h1>
-        <p class="doc-subtitle">
-          NexO maintains transparent data privacy protections and equitable terms of service for both student scholars and scholarship providers under Batangas State University CICS.
-        </p>
+    <!-- 2. MAIN POLICY CONTENT -->
+    <main class="policy-page">
+      <!-- SECTION 1: HERO & GOVERNANCE OVERVIEW -->
+      <section class="nexo-hero-banner" aria-label="Platform Policies and Governance Overview">
+        <div class="nexo-hero-content">
+          <!-- Clean Pill (No Bullet Dots) -->
+          <div class="nexo-pill-badge">
+            <span>Platform Policies &amp; Governance</span>
+          </div>
 
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
-          <a href="privacy.html" class="btn btn-primary" style="text-decoration: none; padding: 10px 20px;">View Data Privacy Notice</a>
-          <a href="terms.html" class="btn btn-secondary" style="text-decoration: none; padding: 10px 20px;">View Terms of Service</a>
+          <!-- Main Heading -->
+          <h1 class="nexo-hero-heading">
+            Transparent Standards for Students and Scholarship Providers
+          </h1>
+
+          <!-- Narrative Subtitle -->
+          <p class="nexo-hero-subheading">
+            NEXO operates on clear institutional policies designed to protect student data, guarantee fair scholarship distribution, and ensure transparency for grant providers. Our compliance framework is built on Republic Act No. 10173 (Data Privacy Act of 2012) and strict local data governance.
+          </p>
+
+          <!-- Flat Stat Ribbon (No Bullets) -->
+          <div class="nexo-stats-ribbon">
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">RA 10173</div>
+              <div class="nexo-stat-label">Data Privacy Protection</div>
+              <div class="nexo-stat-desc">Student records and uploaded documents are safeguarded with strict access controls</div>
+            </div>
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">Single Application</div>
+              <div class="nexo-stat-label">Fair Opportunity Rule</div>
+              <div class="nexo-stat-desc">Prevents duplicate submissions so every eligible scholar receives equal opportunity</div>
+            </div>
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">Automated Quotas</div>
+              <div class="nexo-stat-label">Capacity Enforcement</div>
+              <div class="nexo-stat-desc">Grants lock dynamically upon reaching applicant limits to prevent wasted effort</div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Privacy Highlights Card -->
-      <section class="doc-card">
-        <div class="doc-card-header">
-          <div class="doc-section-num">🔒</div>
-          <div>
-            <h2>Data Privacy Principles (RA 10173)</h2>
-            <p class="doc-section-lead">Student verification and local document security.</p>
-          </div>
+      <!-- SECTION 2: THREE GOVERNANCE PILLARS -->
+      <section class="nexo-problem-section" aria-label="Core Governance Pillars">
+        <div class="nexo-section-header">
+          <span class="nexo-section-eyebrow">Governance Principles</span>
+          <h2 class="nexo-section-title">Three Core Pillars Safeguarding the NEXO Exchange</h2>
+          <p class="nexo-section-subtitle">
+            Designed to ensure accountability, confidentiality, and fairness across every scholarship application cycle.
+          </p>
         </div>
-        <div class="doc-card-body">
-          <p>
-            Our privacy protocol is built around institutional student trust:
-          </p>
-          <ul>
-            <li><strong>Mandatory .edu.ph Email:</strong> Validates collegiate scholar status and prevents fraudulent duplicate accounts.</li>
-            <li><strong>Digital Drop-Box Isolation:</strong> PDF, JPG, and PNG documents are stored strictly in quarantined local directories.</li>
-            <li><strong>Zero External Cloud Tracking:</strong> No personal or academic records are ever shared with third-party advertising or analytics networks.</li>
-          </ul>
-          <p>
-            <a href="privacy.html" style="color: var(--purple-700); font-weight: 600; text-decoration: underline;">Read Full Data Privacy Notice &rarr;</a>
-          </p>
+
+        <div class="nexo-problem-grid">
+          <!-- Pillar 1: Student Verification -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img src="assets/human-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
+            </div>
+            <h3 class="nexo-problem-title">Collegiate Email Verification</h3>
+            <p class="nexo-problem-desc">
+              All student registrations require an active institutional email ending in .edu.ph issued by an accredited Philippine college or university. This eliminates fraudulent duplicate accounts and ensures official status communications reach the applicant directly.
+            </p>
+          </div>
+
+          <!-- Pillar 2: Local Drop-Box Security -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img src="assets/policy-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
+            </div>
+            <h3 class="nexo-problem-title">Digital Drop-Box Isolation</h3>
+            <p class="nexo-problem-desc">
+              Uploaded credentials such as Certificates of Registration, Grade Slips, and Indigency Proofs are quarantined locally on the server in validated PDF, JPG, and PNG formats. Zero student records are shared with third-party tracking or advertising networks.
+            </p>
+          </div>
+
+          <!-- Pillar 3: Provider Accountability -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img src="assets/organization-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
+            </div>
+            <h3 class="nexo-problem-title">Provider Review Standards</h3>
+            <p class="nexo-problem-desc">
+              Scholarship providers must maintain objective, non-discriminatory evaluation standards, keep student dossiers confidential inside the browser console, and enforce predefined applicant quota limits to preserve review feasibility.
+            </p>
+          </div>
         </div>
       </section>
 
-      <!-- Terms Highlights Card -->
-      <section class="doc-card">
-        <div class="doc-card-header">
-          <div class="doc-section-num">📋</div>
-          <div>
-            <h2>Terms of Service Summary</h2>
-            <p class="doc-section-lead">Single application rules and provider listing standards.</p>
+      <!-- SECTION 3: COMPLIANCE DOCUMENTS DUAL-PANEL -->
+      <section class="nexo-tracks-section" aria-label="Detailed Compliance Frameworks">
+        <div class="nexo-section-header">
+          <span class="nexo-section-eyebrow">Detailed Frameworks</span>
+          <h2 class="nexo-section-title">Explore Our Complete Legal and Operating Policies</h2>
+          <p class="nexo-section-subtitle">
+            Read our dedicated documentation on how student data is safeguarded and how platform terms are applied.
+          </p>
+        </div>
+
+        <div class="nexo-tracks-grid">
+          <!-- Panel 1: Data Privacy -->
+          <div class="nexo-track-card track-student">
+            <div class="nexo-track-top">
+              <div class="nexo-track-icon-box">
+                <img src="assets/policy-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
+              </div>
+              <span class="nexo-track-pill pill-purple">Data Privacy</span>
+            </div>
+
+            <h3 class="nexo-track-title">Data Privacy Notice (RA 10173)</h3>
+            <p class="nexo-track-paragraph">
+              Our Data Privacy Notice details our strict adherence to Republic Act No. 10173 (Data Privacy Act of 2012 of the Philippines). Learn how student personal records, institutional emails, and academic credentials are collected, stored, and protected.
+            </p>
+            <p class="nexo-track-paragraph">
+              Covers student data subject rights including the right to access, rectify profile data, and request submission withdrawal prior to evaluation, alongside our zero-cloud local storage architecture.
+            </p>
+
+            <div class="nexo-track-footer">
+              <a href="privacy.html" class="btn btn-primary full-width-btn">
+                Read Data Privacy Notice &rarr;
+              </a>
+              <span class="nexo-track-hint">Complete statutory data protection and security details</span>
+            </div>
+          </div>
+
+          <!-- Panel 2: Terms of Service -->
+          <div class="nexo-track-card track-provider">
+            <div class="nexo-track-top">
+              <div class="nexo-track-icon-box">
+                <img src="assets/application-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
+              </div>
+              <span class="nexo-track-pill pill-green">Terms of Service</span>
+            </div>
+
+            <h3 class="nexo-track-title">Terms of Service &amp; User Agreement</h3>
+            <p class="nexo-track-paragraph">
+              The User Agreement establishes binding operating rules for both student scholars and scholarship benefactors. It codifies the Single-Application Rule per grant to prevent unfair slot hoarding.
+            </p>
+            <p class="nexo-track-paragraph">
+              Outlines provider commitments regarding truthful post descriptions, applicant capacity limits, fair evaluation timelines, and strict document confidentiality during the review process.
+            </p>
+
+            <div class="nexo-track-footer">
+              <a href="terms.html" class="btn btn-secondary full-width-btn">
+                Read Terms of Service &rarr;
+              </a>
+              <span class="nexo-track-hint">User agreement, quota rules, and platform code of conduct</span>
+            </div>
           </div>
         </div>
-        <div class="doc-card-body">
-          <p>
-            Key operating rules for all users:
+      </section>
+
+      <!-- SECTION 4: ACADEMIC CAPSTONE CONTEXT (BATSTATEU CICS) -->
+      <section class="nexo-academic-section" aria-label="Academic Context and Development Group">
+        <div class="nexo-academic-card">
+          <div class="nexo-academic-header">
+            <div class="nexo-inst-logo-wrap">
+              <img src="assets/logo.png" alt="NEXO Logo" class="nexo-academic-logo" />
+            </div>
+            <div>
+              <span class="nexo-academic-tag">Academic Capstone Project</span>
+              <h3 class="nexo-academic-university">Batangas State University &ndash; The National Engineering University</h3>
+              <p class="nexo-academic-campus">Alangilan Campus, Batangas City</p>
+            </div>
+          </div>
+
+          <div class="nexo-academic-body">
+            <p class="nexo-academic-statement">
+              NEXO was conceptualized and engineered by 3rd-year <strong>Bachelor of Science in Information Technology (BSIT)</strong> students specializing in <strong>Service Management</strong> at the <strong>College of Informatics and Computing Sciences (CICS)</strong>. Developed as the final project requirement for <strong>IT-314: Web Systems and Technologies</strong> (Academic Year 2026&ndash;2027), this platform demonstrates how modern digital systems can eliminate administrative bottlenecks and simplify financial aid distribution.
+            </p>
+          </div>
+
+          <!-- Clean Flat Badges, Zero Bullet Dots -->
+          <div class="nexo-academic-badges">
+            <span class="nexo-academic-badge">Batangas State University</span>
+            <span class="nexo-academic-badge">CICS Alangilan Campus</span>
+            <span class="nexo-academic-badge">3rd Year BSIT</span>
+            <span class="nexo-academic-badge">Service Management</span>
+            <span class="nexo-academic-badge">IT-314 Final Requirement</span>
+            <span class="nexo-academic-badge">AY 2026&ndash;2027</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CLOSING CTA / INQUIRIES -->
+      <section class="nexo-closing-cta" aria-label="Policy and Compliance Inquiries">
+        <div class="nexo-cta-inner">
+          <span class="nexo-cta-eyebrow">Governance &amp; Support</span>
+          <h2 class="nexo-cta-heading">Have Questions About Policies or Data Security?</h2>
+          <p class="nexo-cta-subhead">
+            Our team is dedicated to institutional integrity and student confidentiality. If you have questions regarding data privacy, account verification, or provider terms, contact our support team.
           </p>
-          <ul>
-            <li><strong>Single-Application Constraint:</strong> Each student may apply only once per scholarship grant post to ensure fair distribution.</li>
-            <li><strong>Applicant Quota Limiting:</strong> Providers configure applicant limits (e.g. 200 applicants) with automated cutoff upon quota fulfillment.</li>
-            <li><strong>Authenticity &amp; Confidentiality:</strong> Students must submit authentic records, and providers must keep all submissions confidential.</li>
-          </ul>
-          <p>
-            <a href="terms.html" style="color: var(--purple-700); font-weight: 600; text-decoration: underline;">Read Complete Terms of Service &rarr;</a>
+
+          <div class="nexo-cta-actions">
+            <a href="mailto:support@nexo.ph" class="btn btn-primary nexo-cta-primary-btn">
+              <img src="assets/policy-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+              <span>Contact Compliance Team</span>
+            </a>
+            <a href="about.html" class="btn btn-secondary nexo-cta-secondary-btn">
+              <img src="assets/about-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+              <span>About NEXO Mission</span>
+            </a>
+          </div>
+
+          <p class="nexo-cta-signin-link-wrap">
+            Official inquiry channels: <a href="mailto:support@nexo.ph">support@nexo.ph</a> &ndash; <a href="mailto:privacy@nexo.edu.ph">privacy@nexo.edu.ph</a>
           </p>
         </div>
       </section>
     </main>
 
-    <!-- Global Footer -->
+    <!-- 3. GLOBAL FOOTER -->
     <footer class="global-footer">
-      <p>Copyright 2026 Batangas State University &bull; Alangilan Campus &bull; CICS</p>
+      <p>Copyright 2026 Batangas State University &ndash; Alangilan Campus &ndash; CICS</p>
       <div class="footer-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -99,6 +241,7 @@
       </div>
     </footer>
 
+    <!-- 4. JAVASCRIPT -->
     <script src="js/main.js" defer></script>
   </body>
 </html>

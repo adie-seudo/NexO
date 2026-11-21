@@ -7,78 +7,219 @@
     <link rel="stylesheet" href="css/master.css" />
   </head>
   <body>
+    <!-- 1. GLOBAL HEADER PLACEHOLDER -->
     <div id="header-placeholder"></div>
 
+    <!-- 2. MAIN ABOUT CONTENT -->
     <main class="about-page">
-      <!-- Mission Section -->
-      <section class="about-card mission-card">
-        <h1 style="margin-top: 0; margin-bottom: 4px;">Our Mission</h1>
-        <h3 style="margin-top: 0; margin-bottom: 6px; font-size: 17px; font-weight: 700; color: var(--purple-700);">Bridging students and aid</h3>
-        <p style="margin: 0; line-height: 1.65; color: var(--text-secondary);">Bridging students and financial aid through digital innovation.</p>
-      </section>
+      <!-- SECTION 1: MISSION & HERO -->
+      <section class="nexo-hero-banner" aria-label="NEXO Mission and Overview">
+        <div class="nexo-hero-content">
+          <!-- Clean Pill (No Bullet Dots) -->
+          <div class="nexo-pill-badge">
+            <span>About NEXO</span>
+          </div>
 
-      <!-- Problem Section -->
-      <section class="about-section">
-        <h2 class="section-title">The Problem We Are Solving</h2>
-        <div class="card-list">
-          <div class="about-card inner-card">
-            <h4>Physical queues</h4>
-            <p>Paper-based submissions take time.</p>
-          </div>
-          <div class="about-card inner-card">
-            <h4>Missed opportunities</h4>
-            <p>Students may miss regional or demographic aid.</p>
-          </div>
-          <div class="about-card inner-card">
-            <h4>Manual processing</h4>
-            <p>Providers manage many paper applications.</p>
+          <!-- Main Heading -->
+          <h1 class="nexo-hero-heading">
+            Bridging Students and Financial Aid Through Digital Innovation
+          </h1>
+
+          <!-- Narrative Subtitle -->
+          <p class="nexo-hero-subheading">
+            NEXO is a centralized digital scholarship platform established to connect collegiate students and grant providers through a unified, paperless workflow. By turning complex manual applications into an intuitive digital exchange, NEXO helps students find and secure educational assistance while enabling providers to manage grants with clarity, security, and automated quota controls.
+          </p>
+
+          <!-- Flat Stat Ribbon (No Bullets) -->
+          <div class="nexo-stats-ribbon">
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">Zero Paper Queues</div>
+              <div class="nexo-stat-label">100% Digital Workflow</div>
+              <div class="nexo-stat-desc">Submit and review PDF requirements without standing in campus lines</div>
+            </div>
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">.edu.ph Verified</div>
+              <div class="nexo-stat-label">Nationwide Collegiate Scope</div>
+              <div class="nexo-stat-desc">Open to any enrolled student with a verified institutional school email</div>
+            </div>
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">Automated Quotas</div>
+              <div class="nexo-stat-label">Real-Time Transparency</div>
+              <div class="nexo-stat-desc">Slots update dynamically to prevent wasted applications when capacity is full</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Academic Context Section -->
-      <section class="about-section">
-        <h2 class="section-title">Academic Context</h2>
-        <div class="about-card inner-card">
-          <p>
-            Batangas State University<br />
-            The National Engineering University<br />
-            Alangilan Campus • CICS • IT 314
+      <!-- SECTION 2: THE 3 CORE PROBLEMS WE ARE SOLVING -->
+      <section class="nexo-problem-section" aria-label="The Problems We Are Solving">
+        <div class="nexo-section-header">
+          <span class="nexo-section-eyebrow">Our Purpose</span>
+          <h2 class="nexo-section-title">Solving the Three Core Inefficiencies of College Financial Aid</h2>
+          <p class="nexo-section-subtitle">
+            Traditional paper-based financial aid creates hurdles for students and excessive administrative overhead for grant providers. NEXO replaces manual bottlenecks with digital speed.
           </p>
         </div>
+
+        <div class="nexo-problem-grid">
+          <!-- Problem 1: Physical Queues -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img src="assets/no-more-physical-queues-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
+            </div>
+            <h3 class="nexo-problem-title">Physical Campus Queues</h3>
+            <p class="nexo-problem-desc">
+              Students traditionally lose valuable class hours waiting outside scholarship offices under the sun just to submit paper forms. NEXO moves the entire submission process online so students can apply anytime from a phone or laptop.
+            </p>
+          </div>
+
+          <!-- Problem 2: Missed Opportunities -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img src="assets/exclusive-access-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
+            </div>
+            <h3 class="nexo-problem-title">Missed Grant Deadlines</h3>
+            <p class="nexo-problem-desc">
+              Valuable scholarships frequently go unnoticed when announcements are limited to physical bulletin boards or when programs close without warning. NEXO centralizes opportunities in one directory with real-time remaining slot counters.
+            </p>
+          </div>
+
+          <!-- Problem 3: Manual Processing Delays -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img src="assets/real-time-tracking-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
+            </div>
+            <h3 class="nexo-problem-title">Manual Processing Delays</h3>
+            <p class="nexo-problem-desc">
+              Providers struggle through stacks of physical envelopes and misplaced documents. NEXO organizes applicants in a unified digital review console with one-click follow-up requests and live status updates from submission to approval.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <!-- Partner CTA Section -->
-      <section class="partner-wrapper">
-        <div class="about-card partner-card">
-          <span
-            class="text-caption text-purple"
-            style="font-weight: 700; font-size: 14px"
-            >PARTNER WITH NEXO</span
-          >
-          <h3 style="margin-top: 4px; font-size: 16px">
-            Are you an LGU, foundation, or NGO?
-          </h3>
-          <p>
-            Partner with NEXO to post grants, set applicant quotas, and securely
-            review PDF requirements online.
+      <!-- SECTION 3: WHO CAN USE NEXO -->
+      <section class="nexo-tracks-section" aria-label="Who Can Use NEXO">
+        <div class="nexo-section-header">
+          <span class="nexo-section-eyebrow">Who Can Participate</span>
+          <h2 class="nexo-section-title">Built for College Students Nationwide and Scholarship Providers</h2>
+          <p class="nexo-section-subtitle">
+            A straightforward digital connection between students seeking financial aid and organizations funding educational futures.
           </p>
         </div>
-        <button
-          type="button"
-          class="btn btn-primary full-width-btn"
-          id="direct-provider-reg"
-        >
-          Register as Provider
-        </button>
 
-        <p class="support-text">Questions? Contact us at support@nexo.ph</p>
+        <div class="nexo-tracks-grid">
+          <!-- Panel 1: For Students -->
+          <div class="nexo-track-card track-student">
+            <div class="nexo-track-top">
+              <div class="nexo-track-icon-box">
+                <img src="assets/human-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
+              </div>
+              <span class="nexo-track-pill pill-purple">Collegiate Students</span>
+            </div>
+
+            <h3 class="nexo-track-title">Open to Any Student with an .edu.ph Email</h3>
+            <p class="nexo-track-paragraph">
+              NEXO is open to any college student enrolled in a recognized Philippine college or university with an active institutional .edu.ph email address. It is not limited to a single school or region.
+            </p>
+            <p class="nexo-track-paragraph">
+              Students build a single academic profile, browse verified opportunities, upload PDF requirements securely, and track review status in real time with zero application fees.
+            </p>
+
+            <div class="nexo-track-footer">
+              <span class="nexo-track-hint">Verified access with institutional higher education credentials</span>
+            </div>
+          </div>
+
+          <!-- Panel 2: For Providers -->
+          <div class="nexo-track-card track-provider">
+            <div class="nexo-track-top">
+              <div class="nexo-track-icon-box">
+                <img src="assets/organization-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
+              </div>
+              <span class="nexo-track-pill pill-green">Scholarship Providers</span>
+            </div>
+
+            <h3 class="nexo-track-title">Tailored for LGUs, Foundations, and Alumni</h3>
+            <p class="nexo-track-paragraph">
+              Municipal local government units, non-profit foundations, corporate donors, and alumni associations can publish grants with defined quotas and specific eligibility criteria.
+            </p>
+            <p class="nexo-track-paragraph">
+              Providers review digital PDF submissions in-browser, issue one-click decisions, and maintain transparent accountability across every funded scholarship program.
+            </p>
+
+            <div class="nexo-track-footer">
+              <span class="nexo-track-hint">Paperless grant distribution with automated applicant capacity controls</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ACADEMIC CAPSTONE CONTEXT (BATSTATEU CICS) -->
+      <section class="nexo-academic-section" aria-label="Academic Context and Development Group">
+        <div class="nexo-academic-card">
+          <div class="nexo-academic-header">
+            <div class="nexo-inst-logo-wrap">
+              <img src="assets/logo.png" alt="NEXO Logo" class="nexo-academic-logo" />
+            </div>
+            <div>
+              <span class="nexo-academic-tag">Academic Capstone Project</span>
+              <h3 class="nexo-academic-university">Batangas State University &ndash; The National Engineering University</h3>
+              <p class="nexo-academic-campus">Alangilan Campus, Batangas City</p>
+            </div>
+          </div>
+
+          <div class="nexo-academic-body">
+            <p class="nexo-academic-statement">
+              NEXO was conceptualized and engineered by 3rd-year <strong>Bachelor of Science in Information Technology (BSIT)</strong> students specializing in <strong>Service Management</strong> at the <strong>College of Informatics and Computing Sciences (CICS)</strong>. Developed as the final project requirement for <strong>IT-314: Web Systems and Technologies</strong> (Academic Year 2026&ndash;2027), this platform demonstrates how modern digital systems can eliminate administrative bottlenecks and simplify financial aid distribution.
+            </p>
+          </div>
+
+          <!-- Clean Flat Badges, Zero Bullet Dots -->
+          <div class="nexo-academic-badges">
+            <span class="nexo-academic-badge">Batangas State University</span>
+            <span class="nexo-academic-badge">CICS Alangilan Campus</span>
+            <span class="nexo-academic-badge">3rd Year BSIT</span>
+            <span class="nexo-academic-badge">Service Management</span>
+            <span class="nexo-academic-badge">IT-314 Final Requirement</span>
+            <span class="nexo-academic-badge">AY 2026&ndash;2027</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PARTNER WITH NEXO CTA -->
+      <section class="nexo-closing-cta" aria-label="Partner With NEXO">
+        <div class="nexo-cta-inner">
+          <span class="nexo-cta-eyebrow">Partner With NEXO</span>
+          <h2 class="nexo-cta-heading">Are You an LGU, Foundation, or Donor Organization?</h2>
+          <p class="nexo-cta-subhead">
+            Partner with NEXO to publish grants, set automated applicant quotas, and securely review verified student submissions through a paperless digital portal.
+          </p>
+
+          <div class="nexo-cta-actions">
+            <button
+              type="button"
+              class="btn btn-primary nexo-cta-primary-btn"
+              id="direct-provider-reg"
+            >
+              <img src="assets/organization-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+              <span>Register as Provider</span>
+            </button>
+            <a href="register.html" class="btn btn-secondary nexo-cta-secondary-btn">
+              <img src="assets/human-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
+              <span>Student Registration</span>
+            </a>
+          </div>
+
+          <p class="nexo-cta-signin-link-wrap">
+            Questions? Contact our team at <a href="mailto:support@nexo.ph">support@nexo.ph</a>
+          </p>
+        </div>
       </section>
     </main>
 
     <!-- 3. GLOBAL FOOTER -->
     <footer class="global-footer">
-      <p>Copyright 2026 Batangas State University &bull; Alangilan Campus &bull; CICS</p>
+      <p>Copyright 2026 Batangas State University &ndash; Alangilan Campus &ndash; CICS</p>
       <div class="footer-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
