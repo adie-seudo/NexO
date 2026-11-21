@@ -83,7 +83,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnPurgeDrafts = document.getElementById("btn-purge-drafts");
   const btnFactoryReset = document.getElementById("btn-factory-reset");
   const btnExportJson = document.getElementById("btn-export-json");
-  const btnAdminTheme = document.getElementById("btn-admin-theme");
+  const themeToggleInput =
+    document.getElementById("theme-toggle") ||
+    document.querySelector(".theme-toggle");
+
+  // DOM Elements - Student Applications Modal
+  const studentAppsModal = document.getElementById("admin-student-apps-modal");
+  const studentAppsModalTitle = document.getElementById(
+    "student-apps-modal-title",
+  );
+  const studentAppsModalSubtitle = document.getElementById(
+    "student-apps-modal-subtitle",
+  );
+  const studentAppsModalList = document.getElementById(
+    "student-apps-modal-list",
+  );
+  const btnCloseStudentApps = document.getElementById("btn-close-student-apps");
+  const closeStudentAppsModalBtn = document.getElementById(
+    "close-student-apps-modal",
+  );
+  let activeStudentAppsUser = null;
 
   // -------------------------------------------------------------
   // 1. TOAST FEEDBACK NOTIFIER
@@ -122,13 +141,157 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // -------------------------------------------------------------
-  // 2. THEME TOGGLE
+  // 2. THEME TOGGLE (Standard NEXO Switch)
   // -------------------------------------------------------------
-  if (btnAdminTheme) {
-    btnAdminTheme.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark-theme");
-      document.documentElement.classList.toggle("dark-theme", isDark);
-      localStorage.setItem("nexo-theme", isDark ? "dark" : "light");
+  if (themeToggleInput) {
+    const savedTheme = localStorage.getItem("nexo-theme");
+    const isDark =
+      savedTheme === "dark" ||
+      (savedTheme === null &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeToggleInput.checked = isDark;
+
+    themeToggleInput.addEventListener("change", () => {
+      const isNowDark = themeToggleInput.checked;
+      document.body.classList.toggle("dark-theme", isNowDark);
+      document.documentElement.classList.toggle("dark-theme", isNowDark);
+      localStorage.setItem("nexo-theme", isNowDark ? "dark" : "light");
+    });
+  }
+
+  // -------------------------------------------------------------
+  // 2B. STUDENT APPLICATIONS MODAL (CHECK & DELETE APPS)
+  // -------------------------------------------------------------
+  function openStudentAppsModal(user) {
+    activeStudentAppsUser = user;
+    if (!studentAppsModal || !studentAppsModalList) return;
+
+    const userApps = applications.filter((a) => {
+      const emailMatch =
+        (a.studentEmail || "").toLowerCase().trim() ===
+        (user.email || "").toLowerCase().trim();
+      const idMatch = user.studentId && a.studentId === user.studentId;
+      return emailMatch || idMatch;
+    });
+
+    if (studentAppsModalTitle) {
+      studentAppsModalTitle.textContent = `Applications by ${user.name || user.email}`;
+    }
+    if (studentAppsModalSubtitle) {
+      studentAppsModalSubtitle.textContent = `${user.email} • ${userApps.length} application(s) found`;
+    }
+
+    studentAppsModalList.innerHTML = "";
+
+    if (userApps.length === 0) {
+      studentAppsModalList.innerHTML = `
+        <div style="text-align: center; padding: 40px 16px; background: var(--bg-canvas); border: 1px dashed var(--border-color); border-radius: 14px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="1.8" style="margin-bottom: 8px;">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <p style="margin: 0; font-size: 14px; font-weight: 600; color: var(--text-primary);">No applications found</p>
+          <p style="margin: 4px 0 0 0; font-size: 12.5px; color: var(--text-secondary);">This student has not submitted any scholarship applications yet.</p>
+        </div>
+      `;
+    } else {
+      userApps.forEach((app) => {
+        const rawStatus = (app.status || "Submitted").toLowerCase();
+        let statusLabel = "Submitted";
+        let statusBg = "rgba(59, 130, 246, 0.12)";
+        let statusColor = "#3b82f6";
+        let statusBorder = "rgba(59, 130, 246, 0.3)";
+
+        if (rawStatus.includes("approved")) {
+          statusLabel = "Approved";
+          statusBg = "rgba(16, 185, 129, 0.12)";
+          statusColor = "#10b981";
+          statusBorder = "rgba(16, 185, 129, 0.3)";
+        } else if (rawStatus.includes("rejected")) {
+          statusLabel = "Rejected";
+          statusBg = "rgba(239, 68, 68, 0.12)";
+          statusColor = "#ef4444";
+          statusBorder = "rgba(239, 68, 68, 0.3)";
+        } else if (rawStatus.includes("review")) {
+          statusLabel = "Under Review";
+          statusBg = "rgba(139, 92, 246, 0.12)";
+          statusColor = "#8b5cf6";
+          statusBorder = "rgba(139, 92, 246, 0.3)";
+        }
+
+        const docs = app.documents || app.uploadedDocuments || [];
+        const appCard = document.createElement("div");
+        appCard.className = "admin-app-item-card";
+        appCard.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px;">
+            <div style="min-width: 0;">
+              <h4 style="margin: 0; font-size: 15px; font-weight: 800; color: var(--text-primary); line-height: 1.35;">
+                ${escapeHtml(app.scholarshipTitle || app.title || "Scholarship Program")}
+              </h4>
+              <p style="margin: 4px 0 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.4;">
+                ${escapeHtml(app.providerName || app.organization || "NEXO")} &bull; Applied: ${escapeHtml(app.formattedDate || app.appliedDate || app.date || "Recently")}
+              </p>
+            </div>
+            <span style="display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; background: ${statusBg}; color: ${statusColor}; border: 1px solid ${statusBorder}; white-space: nowrap; flex-shrink: 0;">
+              ${statusLabel}
+            </span>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color); flex-wrap: wrap;">
+            <span style="font-size: 12px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 5px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+              ${docs.length} ${docs.length === 1 ? "document" : "documents"} attached
+            </span>
+            <button
+              type="button"
+              class="btn-admin-action btn-admin-delete btn-delete-single-app"
+              data-app-id="${app.id}"
+              style="padding: 6px 14px; font-size: 12px; min-height: 34px;"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              Delete Application
+            </button>
+          </div>
+        `;
+
+        const btnDelApp = appCard.querySelector(".btn-delete-single-app");
+        if (btnDelApp) {
+          btnDelApp.addEventListener("click", () => {
+            promptDeleteConfirm({
+              type: "application",
+              id: app.id,
+              scholarshipId: app.scholarshipId,
+              scholarshipTitle: app.scholarshipTitle || app.title,
+              studentName: user.name || user.email,
+              studentEmail: user.email,
+            });
+          });
+        }
+
+        studentAppsModalList.appendChild(appCard);
+      });
+    }
+
+    studentAppsModal.classList.add("active");
+  }
+
+  function closeStudentAppsModal() {
+    if (studentAppsModal) studentAppsModal.classList.remove("active");
+    activeStudentAppsUser = null;
+  }
+
+  if (btnCloseStudentApps) {
+    btnCloseStudentApps.addEventListener("click", closeStudentAppsModal);
+  }
+  if (closeStudentAppsModalBtn) {
+    closeStudentAppsModalBtn.addEventListener("click", closeStudentAppsModal);
+  }
+  if (studentAppsModal) {
+    studentAppsModal.addEventListener("click", (e) => {
+      if (e.target === studentAppsModal) closeStudentAppsModal();
     });
   }
 
@@ -424,12 +587,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="admin-card-footer-strip">
           <span>Registered: <strong>${escapeHtml(user.formattedDate || "Recently")}</strong></span>
-          <span>Activity: <strong style="color: #8b5cf6;">${userApps.length} Application(s)</strong></span>
+          <span class="btn-activity-view-apps" data-id="${user.id}" style="cursor: pointer;" title="Click to view submitted applications">
+            Activity: <strong style="color: #8b5cf6; text-decoration: underline;">${userApps.length} Application(s)</strong>
+          </span>
         </div>
 
         ${user.notes ? `<div class="admin-card-note">Note: ${escapeHtml(user.notes)}</div>` : ""}
 
         <div class="admin-card-actions">
+          <button type="button" class="btn-admin-action btn-admin-view-apps" data-action="view-apps" data-id="${user.id}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            View Applications (${userApps.length})
+          </button>
+
           <button type="button" class="btn-admin-action ${isBanned ? "btn-admin-unban" : "btn-admin-ban"}" data-action="toggle-ban" data-id="${user.id}">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               ${isBanned ? '<polyline points="20 6 9 17 4 12"></polyline>' : '<circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>'}
@@ -448,6 +623,16 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
 
       // Wire action buttons
+      const btnViewApps = card.querySelector('[data-action="view-apps"]');
+      if (btnViewApps) {
+        btnViewApps.addEventListener("click", () => openStudentAppsModal(user));
+      }
+
+      const activityLink = card.querySelector(".btn-activity-view-apps");
+      if (activityLink) {
+        activityLink.addEventListener("click", () => openStudentAppsModal(user));
+      }
+
       const btnToggleBan = card.querySelector('[data-action="toggle-ban"]');
       if (btnToggleBan) {
         btnToggleBan.addEventListener("click", () =>
@@ -1042,6 +1227,14 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
       }
       btnExecuteConfirm.textContent = "Yes, Delete Account";
+    } else if (target.type === "application") {
+      confirmModalTitle.textContent = "Delete Student Application?";
+      confirmModalDesc.innerHTML = `
+        Are you sure you want to permanently delete the application for <strong>"${escapeHtml(target.scholarshipTitle || "Scholarship Program")}"</strong> submitted by <strong>${escapeHtml(target.studentName || target.studentEmail)}</strong>?<br><br>
+        <span style="color: #ef4444; font-weight: 600;">Cascade Warning:</span>
+        This will permanently delete this application from <code>data.json</code>, remove attached records, and update scholarship applicant counts.
+      `;
+      btnExecuteConfirm.textContent = "Yes, Delete Application";
     } else if (target.type === "scholarship") {
       confirmModalTitle.textContent = "Delete Scholarship Post?";
       confirmModalDesc.innerHTML = `
@@ -1209,6 +1402,69 @@ document.addEventListener("DOMContentLoaded", () => {
 
           await loadData();
           showToast("Account and associated data deleted permanently!");
+        } else if (pendingDeleteTarget.type === "application") {
+          const aid = String(pendingDeleteTarget.id || "");
+          const scholId = pendingDeleteTarget.scholarshipId
+            ? String(pendingDeleteTarget.scholarshipId)
+            : null;
+          const scholTitle = pendingDeleteTarget.scholarshipTitle;
+
+          recordDeletedIds([aid]);
+
+          // 1. Remove application locally from array and storage
+          applications = applications.filter((a) => String(a.id) !== aid);
+          try {
+            localStorage.setItem("nexo_applications", JSON.stringify(applications));
+          } catch (_) {}
+
+          // 2. Adjust local scholarship applicant counts
+          scholarships.forEach((s) => {
+            const matchesId = scholId && String(s.id) === scholId;
+            const matchesTitle =
+              scholTitle &&
+              (s.title === scholTitle ||
+                (s.title && s.title.toLowerCase() === scholTitle.toLowerCase()));
+            if (matchesId || matchesTitle) {
+              const count = applications.filter(
+                (a) =>
+                  (a.scholarshipId && String(a.scholarshipId) === String(s.id)) ||
+                  (s.title && (a.scholarshipTitle === s.title || a.title === s.title)),
+              ).length;
+              const limit =
+                parseInt(s.applicantLimit || s.maxApplicants || 200, 10) || 200;
+              s.applicantTotal = count;
+              s.applicantCount = `${count} / ${limit} Applicants`;
+              if (
+                count < limit &&
+                String(s.status || "").toLowerCase().includes("quota")
+              ) {
+                s.status = "Open";
+              }
+            }
+          });
+          try {
+            localStorage.setItem("nexo_scholarships", JSON.stringify(scholarships));
+          } catch (_) {}
+
+          // 3. Send delete requests to backend
+          await fetch(`${API_BASE}/api/applications/${encodeURIComponent(aid)}`, {
+            method: "DELETE",
+          }).catch(() => null);
+
+          await fetch(`${API_BASE}/api/admin/clean-database`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "delete_application", id: aid }),
+          }).catch(() => null);
+
+          await loadData();
+
+          // Refresh the modal if active
+          if (activeStudentAppsUser) {
+            openStudentAppsModal(activeStudentAppsUser);
+          }
+
+          showToast("Application permanently deleted from data.json!");
         } else if (pendingDeleteTarget.type === "scholarship") {
           const sid = String(pendingDeleteTarget.id);
           const stitle = String(pendingDeleteTarget.title || "").trim().toLowerCase();

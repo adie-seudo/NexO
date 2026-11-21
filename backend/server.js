@@ -2218,6 +2218,27 @@ async function handleRequest(req, res) {
       const body = await parseRequestBody(req);
       const data = readData();
 
+      if (body.action === "delete_application" && body.id) {
+        const targetId = String(body.id);
+        const apps = Array.isArray(data.applications) ? data.applications : [];
+        const toDelete = apps.find((a) => String(a.id) === targetId);
+        if (toDelete) {
+          cleanupUploadedFilesForApplications([toDelete]);
+        }
+        data.applications = apps.filter((a) => String(a.id) !== targetId);
+        syncScholarshipApplicantCounts(data);
+        if (!writeData(data)) {
+          return sendJson(res, 500, {
+            success: false,
+            error: "Failed to delete application from data.json.",
+          });
+        }
+        return sendJson(res, 200, {
+          success: true,
+          message: `Successfully deleted application ${targetId}.`,
+        });
+      }
+
       if (body.action === "clear_applications") {
         const count = (data.applications || []).length;
         cleanupUploadedFilesForApplications(data.applications);

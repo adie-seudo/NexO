@@ -949,6 +949,13 @@ class NexoHandler(BaseHTTPRequestHandler):
                 write_data(data)
                 return self._send_json(200, {"success": True, "message": f"Cleared all {count} scholarship posts."})
             
+            if action == "delete_application" and body.get("id"):
+                target_id = str(body["id"])
+                data["applications"] = [a for a in data.get("applications", []) if str(a.get("id")) != target_id]
+                sync_counts(data)
+                write_data(data)
+                return self._send_json(200, {"success": True, "message": f"Deleted application {target_id}."})
+
             if action == "delete_scholarship" and body.get("id"):
                 target_id = str(body["id"])
                 data["scholarships"] = [s for s in data.get("scholarships", []) if str(s.get("id")) != target_id]
@@ -1064,7 +1071,7 @@ class NexoHandler(BaseHTTPRequestHandler):
             return self._send_json(200, {"success": True, "id": did})
 
         if path.startswith("/api/applications/"):
-            aid = path.replace("/api/applications/", "")
+            aid = path.replace("/api/applications/", "").split("?")[0].strip("/")
             data["applications"] = [a for a in data.get("applications", []) if str(a.get("id")) != str(aid)]
             sync_counts(data)
             write_data(data)
