@@ -6,501 +6,678 @@
     <title>NEXO | Dashboard</title>
     <link rel="stylesheet" href="css/master.css" />
     <script>
-      (function() {
+      (function () {
         var t = localStorage.getItem("nexo-theme");
-        if (t === "dark" || (!t && (new Date().getHours() < 7 || new Date().getHours() >= 18))) {
+        if (
+          t === "dark" ||
+          (!t && (new Date().getHours() < 7 || new Date().getHours() >= 18))
+        ) {
           document.documentElement.classList.add("dark-theme");
         }
       })();
     </script>
   </head>
-<body>
-  <div id="splash-screen" class="splash-screen">
-    <video
-      id="intro-eagle-video"
-      class="splash-video"
-      autoplay
-      muted
-      playsinline
-    >
-      <source src="assets/eagle-intro.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <script>
-    (function () {
-      try {
-        if (sessionStorage.getItem("nexo-public-intro-played") === "true") {
-          var s = document.getElementById("splash-screen");
-          if (s) s.remove();
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <body>
+    <div id="splash-screen" class="splash-screen">
+      <video
+        id="intro-eagle-video"
+        class="splash-video"
+        autoplay
+        muted
+        playsinline
+      >
+        <source src="assets/eagle-intro.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("nexo-public-intro-played") === "true") {
+            var s = document.getElementById("splash-screen");
+            if (s) s.remove();
+          }
+        } catch (e) {}
+      })();
+    </script>
 
-  <div id="header-placeholder"></div>
+    <div id="header-placeholder"></div>
 
-  <section id="auth-screen" class="auth-container" data-active-role="Student">
-    <!-- ==========================================
+    <section id="auth-screen" class="auth-container" data-active-role="Student">
+      <!-- ==========================================
          SHARED LOGO +LOGIN COLUMN (Mobile Default & Desktop Left/Right Panel)
          ========================================== -->
-    <div class="auth-form-panel" id="auth-form-panel">
-      <div class="auth-logo-container">
-        <img
-          src="assets/logo.png"
-          alt="NEXO Logo"
-          id="static-auth-logo"
-          class="auth-logo"
-        />
-        <!-- Tagline shows on Login view, hides on Register view -->
-        <p class="tagline" id="auth-tagline">
-          Find it. Apply for it. Make it your next.
-        </p>
-      </div>
-
-      <!-- Desktop Role Header & Active Role Indicator (Hidden on Mobile) -->
-      <div class="auth-desktop-role-header" aria-live="polite">
-        <span class="auth-role-pill" id="auth-desktop-role-pill">
+      <div class="auth-form-panel" id="auth-form-panel">
+        <div class="auth-logo-container">
           <img
-            src="assets/human-icon.png"
-            alt=""
-            class="auth-role-pill-icon"
-            id="auth-desktop-role-icon"
+            src="assets/logo.png"
+            alt="NEXO Logo"
+            id="static-auth-logo"
+            class="auth-logo"
           />
-          <span id="auth-desktop-role-badge-text">Student Portal</span>
-        </span>
-        <h2 class="auth-desktop-title" id="auth-desktop-title">
-          Student Sign In
-        </h2>
-        <p class="auth-desktop-subtitle" id="auth-desktop-subtitle">
-          Use your verified university email (.edu.ph) to access your account.
-        </p>
+          <!-- Tagline shows on Login view, hides on Register view -->
+          <p class="tagline" id="auth-tagline">
+            Find it. Apply for it. Make it your next.
+          </p>
+        </div>
+
+        <!-- Desktop Role Header & Active Role Indicator (Hidden on Mobile) -->
+        <div class="auth-desktop-role-header" aria-live="polite">
+          <span class="auth-role-pill" id="auth-desktop-role-pill">
+            <img
+              src="assets/human-icon.png"
+              alt=""
+              class="auth-role-pill-icon"
+              id="auth-desktop-role-icon"
+            />
+            <span id="auth-desktop-role-badge-text">Student Portal</span>
+          </span>
+          <h2 class="auth-desktop-title" id="auth-desktop-title">
+            Student Sign In
+          </h2>
+          <p class="auth-desktop-subtitle" id="auth-desktop-subtitle">
+            Use your verified university email (.edu.ph) to access your account.
+          </p>
+        </div>
+
+        <!-- ==========================================
+             VIEW 1: LOGIN VIEW (Default)
+        =========================================== -->
+        <div id="login-view" class="auth-view">
+          <!-- Role Toggle (Visible on Mobile, Hidden on Desktop Split Mode) -->
+          <div class="role-toggle" role="tablist" aria-label="Account Role">
+            <button
+              type="button"
+              class="toggle-btn active"
+              id="btn-role-student"
+              role="tab"
+              aria-selected="true"
+            >
+              Student
+            </button>
+            <button
+              type="button"
+              class="toggle-btn"
+              id="btn-role-provider"
+              role="tab"
+              aria-selected="false"
+            >
+              Provider
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form">
+            <!-- Email Input Group -->
+            <div class="input-group" id="email-group">
+              <img src="assets/email-icon.png" alt="Email" class="input-icon" />
+              <div class="input-field">
+                <label for="email" id="login-email-label">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="you@university.edu.ph"
+                  required
+                />
+              </div>
+            </div>
+            <!-- Hidden Error Message -->
+            <p class="error-text" id="email-error">
+              Access Denied: Only valid university emails (.edu.ph) are
+              permitted for student registration.
+            </p>
+
+            <!-- Password -->
+            <div class="input-group">
+              <img
+                src="assets/password-icon.png"
+                alt="Password"
+                class="input-icon"
+              />
+              <div class="input-field">
+                <label for="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+
+              <!-- Animated Eye SVG -->
+              <div class="animated-eye-icon" id="toggle-password">
+                <svg viewBox="0 0 24 24">
+                  <g class="eye-open">
+                    <path
+                      d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"
+                    />
+                    <circle cx="12" cy="12" r="2.8" />
+                  </g>
+                  <path
+                    class="eye-shut"
+                    d="M3 10.5s3.5 5 9 5 9-5 9-5M5.8 13.6l-1.5 2M12 15.5v2.4M18.2 13.6l1.5 2"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit" id="login-submit-btn">
+              Log In
+            </button>
+          </form>
+
+          <div class="auth-links">
+            <a href="#" class="forgot-pass">Forgot Password?</a>
+            <p>
+              Don't have an account?
+              <a href="#" class="register-link" id="show-register">Register</a>
+            </p>
+          </div>
+        </div>
       </div>
 
       <!-- ==========================================
-             VIEW 1: LOGIN VIEW (Default)
-        =========================================== -->
-      <div id="login-view" class="auth-view">
-        <!-- Role Toggle (Visible on Mobile, Hidden on Desktop Split Mode) -->
-        <div class="role-toggle" role="tablist" aria-label="Account Role">
-          <button
-            type="button"
-            class="toggle-btn active"
-            id="btn-role-student"
-            role="tab"
-            aria-selected="true"
-          >
-            Student
-          </button>
-          <button
-            type="button"
-            class="toggle-btn"
-            id="btn-role-provider"
-            role="tab"
-            aria-selected="false"
-          >
-            Provider
-          </button>
-        </div>
-
-        <!-- Login Form -->
-        <form id="login-form">
-          <!-- Email Input Group -->
-          <div class="input-group" id="email-group">
-            <img src="assets/email-icon.png" alt="Email" class="input-icon" />
-            <div class="input-field">
-              <label for="email" id="login-email-label">Email</label>
-              <input
-                type="email"
-                id="email"
-                placeholder="you@university.edu.ph"
-                required
-              />
-            </div>
-          </div>
-          <!-- Hidden Error Message -->
-          <p class="error-text" id="email-error">
-            Access Denied: Only valid university emails (.edu.ph) are permitted
-            for student registration.
-          </p>
-
-          <!-- Password -->
-          <div class="input-group">
-            <img
-              src="assets/password-icon.png"
-              alt="Password"
-              class="input-icon"
-            />
-            <div class="input-field">
-              <label for="password">Password</label>
-              <input
-                type="password"
-                id="password"
-                placeholder="••••••••"
-                required
-              />
-            </div>
-
-            <!-- Animated Eye SVG -->
-            <div class="animated-eye-icon" id="toggle-password">
-              <svg viewBox="0 0 24 24">
-                <g class="eye-open">
-                  <path
-                    d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"
-                  />
-                  <circle cx="12" cy="12" r="2.8" />
-                </g>
-                <path
-                  class="eye-shut"
-                  d="M3 10.5s3.5 5 9 5 9-5 9-5M5.8 13.6l-1.5 2M12 15.5v2.4M18.2 13.6l1.5 2"
-                />
-              </svg>
-            </div>
-          </div>
-
-          <button type="submit" class="auth-submit" id="login-submit-btn">
-            Log In
-          </button>
-        </form>
-
-        <div class="auth-links">
-          <a href="#" class="forgot-pass">Forgot Password?</a>
-          <p>
-            Don't have an account?
-            <a href="#" class="register-link" id="show-register">Register</a>
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==========================================
          DESKTOP-ONLY SLIDING WELCOME / ROLE SWITCH PANEL
          Hidden on mobile; slides horizontally on desktop
          ========================================== -->
-    <aside
-      class="auth-switch-panel"
-      id="auth-switch-panel"
-      aria-label="Switch authentication role"
-    >
-      <!-- Decorative circles inspired by reference video, styled with NEXO brand palette -->
-      <div class="auth-switch-circle auth-switch-circle-top" aria-hidden="true"></div>
-      <div class="auth-switch-circle auth-switch-circle-bottom" aria-hidden="true"></div>
-
-      <!-- Content shown when STUDENT Login is active (invites switching to Provider) -->
-      <div
-        class="auth-switch-content is-active"
-        id="auth-switch-content-student"
-        aria-hidden="false"
+      <aside
+        class="auth-switch-panel"
+        id="auth-switch-panel"
+        aria-label="Switch authentication role"
       >
-        <span class="auth-switch-eyebrow">Active Role: Student</span>
-        <h2 class="auth-switch-heading">Welcome, Student!</h2>
-        <p class="auth-switch-description">
-          Discover verified scholarship opportunities, track your applications in
-          real time, and take the next step toward your future with NEXO.
-        </p>
-        <div class="auth-switch-divider" aria-hidden="true"></div>
-        <p class="auth-switch-prompt">Representing an institution or sponsor?</p>
-        <button
-          type="button"
-          class="auth-switch-btn"
-          id="desktop-switch-to-provider"
-          data-switch-role="Provider"
-        >
-          <span>Continue as Provider</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </button>
-      </div>
+        <!-- Decorative circles inspired by reference video, styled with NEXO brand palette -->
+        <div
+          class="auth-switch-circle auth-switch-circle-top"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="auth-switch-circle auth-switch-circle-bottom"
+          aria-hidden="true"
+        ></div>
 
-      <!-- Content shown when SCHOLARSHIP PROVIDER Login is active (invites switching to Student) -->
-      <div
-        class="auth-switch-content is-hidden"
-        id="auth-switch-content-provider"
-        aria-hidden="true"
-      >
-        <span class="auth-switch-eyebrow">Active Role: Scholarship Provider</span>
-        <h2 class="auth-switch-heading">Welcome, Provider!</h2>
-        <p class="auth-switch-description">
-          Connect with verified students, publish scholarship programs, and
-          manage applicant selections seamlessly in one centralized portal.
-        </p>
-        <div class="auth-switch-divider" aria-hidden="true"></div>
-        <p class="auth-switch-prompt">Looking for scholarships to apply for?</p>
-        <button
-          type="button"
-          class="auth-switch-btn"
-          id="desktop-switch-to-student"
-          data-switch-role="Student"
+        <!-- Content shown when STUDENT Login is active (invites switching to Provider) -->
+        <div
+          class="auth-switch-content is-active"
+          id="auth-switch-content-student"
+          aria-hidden="false"
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+          <span class="auth-switch-eyebrow">Active Role: Student</span>
+          <h2 class="auth-switch-heading">Welcome, Student!</h2>
+          <p class="auth-switch-description">
+            Discover verified scholarship opportunities, track your applications
+            in real time, and take the next step toward your future with NEXO.
+          </p>
+          <div class="auth-switch-divider" aria-hidden="true"></div>
+          <p class="auth-switch-prompt">
+            Representing an institution or sponsor?
+          </p>
+          <button
+            type="button"
+            class="auth-switch-btn"
+            id="desktop-switch-to-provider"
+            data-switch-role="Provider"
           >
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Continue as Student</span>
-        </button>
-      </div>
-    </aside>
-  </section>
+            <span>Continue as Provider</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
 
-  <!-- ==========================================
+        <!-- Content shown when SCHOLARSHIP PROVIDER Login is active (invites switching to Student) -->
+        <div
+          class="auth-switch-content is-hidden"
+          id="auth-switch-content-provider"
+          aria-hidden="true"
+        >
+          <span class="auth-switch-eyebrow"
+            >Active Role: Scholarship Provider</span
+          >
+          <h2 class="auth-switch-heading">Welcome, Provider!</h2>
+          <p class="auth-switch-description">
+            Connect with verified students, publish scholarship programs, and
+            manage applicant selections seamlessly in one centralized portal.
+          </p>
+          <div class="auth-switch-divider" aria-hidden="true"></div>
+          <p class="auth-switch-prompt">
+            Looking for scholarships to apply for?
+          </p>
+          <button
+            type="button"
+            class="auth-switch-btn"
+            id="desktop-switch-to-student"
+            data-switch-role="Student"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Continue as Student</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==========================================
        2. MODERN FLAT LANDING PAGE
        ========================================== -->
-  <main class="landing-page nexo-modern-landing">
-    <!-- SECTION 1: HERO & VALUE PROPOSITION -->
-    <section class="nexo-hero-banner" aria-label="NEXO Platform Overview">
-      <div class="nexo-hero-content">
-        <!-- Live Pill (Clean, No Bullet Dots) -->
-        <div class="nexo-pill-badge">
-          <span>Verified Collegiate Scholarship Platform</span>
-        </div>
-
-        <!-- Main Headline -->
-        <h1 class="nexo-hero-heading">
-          Turn Physical Scholarship Queues Into Instant Digital Opportunities
-        </h1>
-
-        <!-- Subheading -->
-        <p class="nexo-hero-subheading">
-          NEXO is a centralized scholarship platform designed for all enrolled college students with a verified .edu.ph institutional email and providers looking for a paperless grant workflow. Apply online in minutes, track slot quotas in real time, and follow your application status with zero campus line waiting.
-        </p>
-
-        <!-- Primary Dual-CTA Actions -->
-        <div class="nexo-hero-actions">
-          <a href="register.html" class="btn btn-primary nexo-hero-btn nexo-btn-student" id="hero-student-cta">
-            <img src="assets/human-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
-            <span>Apply as Student</span>
-          </a>
-          <a href="provider-setup.html" class="btn btn-secondary nexo-hero-btn nexo-btn-provider" id="hero-provider-cta">
-            <img src="assets/organization-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
-            <span>Partner as Provider</span>
-          </a>
-          <button type="button" class="nexo-scroll-login-btn" id="get-started-btn">
-            Already registered? Sign In &uarr;
-          </button>
-        </div>
-
-        <!-- Flat Summary Ribbon (3 concise metrics, no bullets) -->
-        <div class="nexo-stats-ribbon">
-          <div class="nexo-stat-card">
-            <div class="nexo-stat-value">100% Online</div>
-            <div class="nexo-stat-label">Paperless Submissions</div>
-            <div class="nexo-stat-desc">Upload PDF requirements directly from your phone or laptop</div>
-          </div>
-          <div class="nexo-stat-card">
-            <div class="nexo-stat-value">.edu.ph Verified</div>
-            <div class="nexo-stat-label">Institutional Access</div>
-            <div class="nexo-stat-desc">Open to any enrolled student with an official school email</div>
-          </div>
-          <div class="nexo-stat-card">
-            <div class="nexo-stat-value">Live Quotas</div>
-            <div class="nexo-stat-label">Automated Slot Tracking</div>
-            <div class="nexo-stat-desc">Programs lock automatically when applicant capacity is full</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: THE 3 CORE PROBLEMS WE ARE SOLVING -->
-    <section class="nexo-problem-section" aria-label="The Problems We Are Solving">
-      <div class="nexo-section-header">
-        <span class="nexo-section-eyebrow">What We Solve</span>
-        <h2 class="nexo-section-title">Solving the Three Core Inefficiencies of College Financial Aid</h2>
-        <p class="nexo-section-subtitle">
-          Applying for and managing student scholarships has traditionally been burdened by paperwork, physical queues, and lack of visibility. Here is how NEXO makes the entire workflow modern and straightforward.
-        </p>
-      </div>
-
-      <div class="nexo-problem-grid">
-        <!-- Problem 1: Physical Queues -->
-        <div class="nexo-problem-card">
-          <div class="nexo-problem-icon-wrap">
-            <img src="assets/no-more-physical-queues-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
-          </div>
-          <h3 class="nexo-problem-title">Physical Campus Queues</h3>
-          <p class="nexo-problem-desc">
-            Students traditionally lose valuable class hours waiting outside scholarship offices under the sun just to submit paper forms. NEXO moves the entire submission process online so you can apply anytime from your phone or laptop.
-          </p>
-        </div>
-
-        <!-- Problem 2: Missed Opportunities -->
-        <div class="nexo-problem-card">
-          <div class="nexo-problem-icon-wrap">
-            <img src="assets/exclusive-access-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
-          </div>
-          <h3 class="nexo-problem-title">Missed Grant Deadlines</h3>
-          <p class="nexo-problem-desc">
-            Valuable scholarships frequently go unnoticed when announcements are limited to physical bulletin boards or when programs close without warning. NEXO centralizes opportunities in one directory with real-time remaining slot counters.
-          </p>
-        </div>
-
-        <!-- Problem 3: Manual Processing Delays -->
-        <div class="nexo-problem-card">
-          <div class="nexo-problem-icon-wrap">
-            <img src="assets/real-time-tracking-icon.png" alt="" class="nexo-problem-icon" aria-hidden="true" />
-          </div>
-          <h3 class="nexo-problem-title">Manual Processing Delays</h3>
-          <p class="nexo-problem-desc">
-            Providers struggle through stacks of physical envelopes and misplaced documents. NEXO organizes applicants in a unified digital review console with one-click follow-up requests and live status updates from submission to approval.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: WHO CAN USE NEXO -->
-    <section class="nexo-tracks-section" aria-label="Who Can Use NEXO">
-      <div class="nexo-section-header">
-        <span class="nexo-section-eyebrow">Who Can Use NEXO</span>
-        <h2 class="nexo-section-title">Built for College Students and Scholarship Providers</h2>
-        <p class="nexo-section-subtitle">
-          A straightforward digital connection between students seeking financial aid and organizations funding educational futures.
-        </p>
-      </div>
-
-      <div class="nexo-tracks-grid">
-        <!-- Panel 1: For College Students -->
-        <div class="nexo-track-card track-student">
-          <div class="nexo-track-top">
-            <div class="nexo-track-icon-box">
-              <img src="assets/human-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
-            </div>
-            <span class="nexo-track-pill pill-purple">For College Students</span>
+    <main class="landing-page nexo-modern-landing">
+      <!-- SECTION 1: HERO & VALUE PROPOSITION -->
+      <section class="nexo-hero-banner" aria-label="NEXO Platform Overview">
+        <div class="nexo-hero-content">
+          <!-- Live Pill (Clean, No Bullet Dots) -->
+          <div class="nexo-pill-badge">
+            <span>Verified Collegiate Scholarship Platform</span>
           </div>
 
-          <h3 class="nexo-track-title">Find and Apply for Scholarships Online</h3>
-          <p class="nexo-track-paragraph">
-            Any collegiate student enrolled in a recognized Philippine college or university with an active institutional .edu.ph email address can browse verified scholarships, submit digital PDF credentials, and track application progress live.
-          </p>
-          <p class="nexo-track-paragraph">
-            Fill your academic profile once, apply to multiple programs with a single click, and receive instant notifications if a provider requests additional documents. The platform is completely free for all students.
+          <!-- Main Headline -->
+          <h1 class="nexo-hero-heading">
+            Turn Physical Queues Into Instant Digital Scholarship Opportunities
+          </h1>
+
+          <!-- Subheading -->
+          <p class="nexo-hero-subheading">
+            NEXO is a centralized scholarship platform designed for all enrolled
+            college students with a verified .edu.ph institutional email and
+            providers looking for a paperless grant workflow. Apply online in
+            minutes, track slot quotas in real time, and follow your application
+            status with zero campus line waiting.
           </p>
 
-          <div class="nexo-track-footer">
-            <a href="register.html" class="btn btn-primary full-width-btn" id="track-student-reg">
-              Create Student Account
+          <!-- Primary Dual-CTA Actions -->
+          <div class="nexo-hero-actions">
+            <a
+              href="register.html"
+              class="btn btn-primary nexo-hero-btn nexo-btn-student"
+              id="hero-student-cta"
+            >
+              <img
+                src="assets/human-icon.png"
+                alt=""
+                class="nexo-btn-icon"
+                aria-hidden="true"
+              />
+              <span>Apply as Student</span>
             </a>
-            <span class="nexo-track-hint">Open to any enrolled student with a verified .edu.ph email</span>
-          </div>
-        </div>
-
-        <!-- Panel 2: For Providers -->
-        <div class="nexo-track-card track-provider">
-          <div class="nexo-track-top">
-            <div class="nexo-track-icon-box">
-              <img src="assets/organization-icon.png" alt="" class="nexo-track-icon" aria-hidden="true" />
-            </div>
-            <span class="nexo-track-pill pill-green">For Scholarship Providers</span>
-          </div>
-
-          <h3 class="nexo-track-title">Publish Grants and Manage Applicants Seamlessly</h3>
-          <p class="nexo-track-paragraph">
-            Designed for municipal LGUs, non-profit foundations, corporate donors, and alumni associations looking to administer grants with zero paper handling and transparent tracking.
-          </p>
-          <p class="nexo-track-paragraph">
-            Publish scholarship posts with custom criteria, set applicant capacity limits that automatically lock full programs, review uploaded PDF documents inside your browser, and issue one-click decisions with automated student notifications.
-          </p>
-
-          <div class="nexo-track-footer">
-            <a href="provider-setup.html" class="btn btn-secondary full-width-btn" id="track-provider-reg">
-              Register as Provider
+            <a
+              href="provider-setup.html"
+              class="btn btn-secondary nexo-hero-btn nexo-btn-provider"
+              id="hero-provider-cta"
+            >
+              <img
+                src="assets/organization-icon.png"
+                alt=""
+                class="nexo-btn-icon"
+                aria-hidden="true"
+              />
+              <span>Partner as Provider</span>
             </a>
-            <span class="nexo-track-hint">Open to LGUs, foundations, corporate donors, and alumni groups</span>
+            <button
+              type="button"
+              class="nexo-scroll-login-btn"
+              id="get-started-btn"
+            >
+              Already registered? Sign In &uarr;
+            </button>
+          </div>
+
+          <!-- Flat Summary Ribbon (3 concise metrics, no bullets) -->
+          <div class="nexo-stats-ribbon">
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">100% Online</div>
+              <div class="nexo-stat-label">Paperless Submissions</div>
+              <div class="nexo-stat-desc">
+                Upload PDF requirements directly from your phone or laptop
+              </div>
+            </div>
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">.edu.ph Verified</div>
+              <div class="nexo-stat-label">Institutional Access</div>
+              <div class="nexo-stat-desc">
+                Open to any enrolled student with an official school email
+              </div>
+            </div>
+            <div class="nexo-stat-card">
+              <div class="nexo-stat-value">Live Quotas</div>
+              <div class="nexo-stat-label">Automated Slot Tracking</div>
+              <div class="nexo-stat-desc">
+                Programs lock automatically when applicant capacity is full
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SECTION 4: ACADEMIC CAPSTONE CONTEXT (BATSTATEU CICS) -->
-    <section class="nexo-academic-section" aria-label="Academic Context and Development Group">
-      <div class="nexo-academic-card">
-        <div class="nexo-academic-header">
-          <div class="nexo-inst-logo-wrap">
-            <img src="assets/logo.png" alt="NEXO Logo" class="nexo-academic-logo" />
-          </div>
-          <div>
-            <span class="nexo-academic-tag">Academic Capstone Project</span>
-            <h3 class="nexo-academic-university">Batangas State University &ndash; The National Engineering University</h3>
-            <p class="nexo-academic-campus">Alangilan Campus, Batangas City</p>
-          </div>
-        </div>
-
-        <div class="nexo-academic-body">
-          <p class="nexo-academic-statement">
-            NEXO is conceptualized and engineered by 3rd-year <strong>Bachelor of Science in Information Technology (BSIT)</strong> students specializing in <strong>Service Management</strong> at the <strong>College of Informatics and Computing Sciences (CICS)</strong>. Developed as the final project requirement for <strong>IT-314: Web Systems and Technologies</strong> (Academic Year 2026&ndash;2027), this platform demonstrates how modern digital systems can eliminate administrative bottlenecks and simplify financial aid distribution.
+      <!-- SECTION 2: THE 3 CORE PROBLEMS WE ARE SOLVING -->
+      <section
+        class="nexo-problem-section"
+        aria-label="The Problems We Are Solving"
+      >
+        <div class="nexo-section-header">
+          <span class="nexo-section-eyebrow">What We Solve</span>
+          <h2 class="nexo-section-title">
+            Solving the Three Core Inefficiencies of College Financial Aid
+          </h2>
+          <p class="nexo-section-subtitle">
+            Applying for and managing student scholarships has traditionally
+            been burdened by paperwork, physical queues, and lack of visibility.
+            Here is how NEXO makes the entire workflow modern and
+            straightforward.
           </p>
         </div>
 
-        <!-- Clean Flat Pills, Zero Bullet Dots -->
-        <div class="nexo-academic-badges">
-          <span class="nexo-academic-badge">Batangas State University</span>
-          <span class="nexo-academic-badge">CICS Alangilan Campus</span>
-          <span class="nexo-academic-badge">3rd Year BSIT</span>
-          <span class="nexo-academic-badge">Service Management</span>
-          <span class="nexo-academic-badge">IT-314 Final Requirement</span>
-          <span class="nexo-academic-badge">AY 2026&ndash;2027</span>
+        <div class="nexo-problem-grid">
+          <!-- Problem 1: Physical Queues -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img
+                src="assets/no-more-physical-queues-icon.png"
+                alt=""
+                class="nexo-problem-icon"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="nexo-problem-title">Physical Campus Queues</h3>
+            <p class="nexo-problem-desc">
+              Students traditionally lose valuable class hours waiting outside
+              scholarship offices under the sun just to submit paper forms. NEXO
+              moves the entire submission process online so you can apply
+              anytime from your phone or laptop.
+            </p>
+          </div>
+
+          <!-- Problem 2: Missed Opportunities -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img
+                src="assets/exclusive-access-icon.png"
+                alt=""
+                class="nexo-problem-icon"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="nexo-problem-title">Missed Grant Deadlines</h3>
+            <p class="nexo-problem-desc">
+              Valuable scholarships frequently go unnoticed when announcements
+              are limited to physical bulletin boards or when programs close
+              without warning. NEXO centralizes opportunities in one directory
+              with real-time remaining slot counters.
+            </p>
+          </div>
+
+          <!-- Problem 3: Manual Processing Delays -->
+          <div class="nexo-problem-card">
+            <div class="nexo-problem-icon-wrap">
+              <img
+                src="assets/real-time-tracking-icon.png"
+                alt=""
+                class="nexo-problem-icon"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="nexo-problem-title">Manual Processing Delays</h3>
+            <p class="nexo-problem-desc">
+              Providers struggle through stacks of physical envelopes and
+              misplaced documents. NEXO organizes applicants in a unified
+              digital review console with one-click follow-up requests and live
+              status updates from submission to approval.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SECTION 5: FLAT CLOSING ADVERTISING CTA -->
-    <section class="nexo-closing-cta" aria-label="Get Started with NEXO">
-      <div class="nexo-cta-inner">
-        <span class="nexo-cta-eyebrow">Get Started Today</span>
-        <h2 class="nexo-cta-heading">Ready to Modernize Your Scholarship Process?</h2>
-        <p class="nexo-cta-subhead">
-          Whether you are an enrolled college student applying for financial aid or a scholarship provider seeking an efficient grant workflow, NEXO gets you started with zero paper queues.
-        </p>
-
-        <div class="nexo-cta-actions">
-          <button type="button" class="btn btn-primary nexo-cta-primary-btn" id="bottom-register-btn">
-            <img src="assets/register-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
-            <span>Create Your Account</span>
-          </button>
-          <a href="provider-setup.html" class="btn btn-secondary nexo-cta-secondary-btn" id="bottom-provider-reg">
-            <img src="assets/organization-icon.png" alt="" class="nexo-btn-icon" aria-hidden="true" />
-            <span>Register as Provider</span>
-          </a>
+      <!-- SECTION 3: WHO CAN USE NEXO -->
+      <section class="nexo-tracks-section" aria-label="Who Can Use NEXO">
+        <div class="nexo-section-header">
+          <span class="nexo-section-eyebrow">Who Can Use NEXO</span>
+          <h2 class="nexo-section-title">
+            Built for College Students and Scholarship Providers
+          </h2>
+          <p class="nexo-section-subtitle">
+            A straightforward digital connection between students seeking
+            financial aid and organizations funding educational futures.
+          </p>
         </div>
 
-        <p class="nexo-cta-signin-link-wrap">
-          Already registered? <a href="#auth-screen" id="bottom-login-link">Sign In to Your Dashboard &uarr;</a>
-        </p>
+        <div class="nexo-tracks-grid">
+          <!-- Panel 1: For College Students -->
+          <div class="nexo-track-card track-student">
+            <div class="nexo-track-top">
+              <div class="nexo-track-icon-box">
+                <img
+                  src="assets/human-icon.png"
+                  alt=""
+                  class="nexo-track-icon"
+                  aria-hidden="true"
+                />
+              </div>
+              <span class="nexo-track-pill pill-purple"
+                >For College Students</span
+              >
+            </div>
+
+            <h3 class="nexo-track-title">
+              Find and Apply for Scholarships Online
+            </h3>
+            <p class="nexo-track-paragraph">
+              Any collegiate student enrolled in a recognized Philippine college
+              or university with an active institutional .edu.ph email address
+              can browse verified scholarships, submit digital PDF credentials,
+              and track application progress live.
+            </p>
+            <p class="nexo-track-paragraph">
+              Fill your academic profile once, apply to multiple programs with a
+              single click, and receive instant notifications if a provider
+              requests additional documents. The platform is completely free for
+              all students.
+            </p>
+
+            <div class="nexo-track-footer">
+              <a
+                href="register.html"
+                class="btn btn-primary full-width-btn"
+                id="track-student-reg"
+              >
+                Create Student Account
+              </a>
+              <span class="nexo-track-hint"
+                >Open to any enrolled student with a verified .edu.ph
+                email</span
+              >
+            </div>
+          </div>
+
+          <!-- Panel 2: For Providers -->
+          <div class="nexo-track-card track-provider">
+            <div class="nexo-track-top">
+              <div class="nexo-track-icon-box">
+                <img
+                  src="assets/organization-icon.png"
+                  alt=""
+                  class="nexo-track-icon"
+                  aria-hidden="true"
+                />
+              </div>
+              <span class="nexo-track-pill pill-green"
+                >For Scholarship Providers</span
+              >
+            </div>
+
+            <h3 class="nexo-track-title">
+              Publish Grants and Manage Applicants Seamlessly
+            </h3>
+            <p class="nexo-track-paragraph">
+              Designed for municipal LGUs, non-profit foundations, corporate
+              donors, and alumni associations looking to administer grants with
+              zero paper handling and transparent tracking.
+            </p>
+            <p class="nexo-track-paragraph">
+              Publish scholarship posts with custom criteria, set applicant
+              capacity limits that automatically lock full programs, review
+              uploaded PDF documents inside your browser, and issue one-click
+              decisions with automated student notifications.
+            </p>
+
+            <div class="nexo-track-footer">
+              <a
+                href="provider-setup.html"
+                class="btn btn-secondary full-width-btn"
+                id="track-provider-reg"
+              >
+                Register as Provider
+              </a>
+              <span class="nexo-track-hint"
+                >Open to LGUs, foundations, corporate donors, and alumni
+                groups</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ACADEMIC FINAL CONTEXT (BATSTATEU CICS) -->
+      <section
+        class="nexo-academic-section"
+        aria-label="Academic Context and Development Group"
+      >
+        <div class="nexo-academic-card">
+          <div class="nexo-academic-header">
+            <div class="nexo-inst-logo-wrap">
+              <img
+                src="assets/logo.png"
+                alt="NEXO Logo"
+                class="nexo-academic-logo"
+              />
+            </div>
+            <div>
+              <span class="nexo-academic-tag">Academic Final Project</span>
+              <h3 class="nexo-academic-university">
+                Batangas State University &ndash; The National Engineering
+                University
+              </h3>
+              <p class="nexo-academic-campus">
+                Alangilan Campus, Batangas City
+              </p>
+            </div>
+          </div>
+
+          <div class="nexo-academic-body">
+            <p class="nexo-academic-statement">
+              NEXO is conceptualized and engineered by 3rd-year
+              <strong
+                >Bachelor of Science in Information Technology (BSIT)</strong
+              >
+              students specializing in <strong>Service Management</strong> at
+              the
+              <strong
+                >College of Informatics and Computing Sciences (CICS)</strong
+              >. Developed as the final project requirement for
+              <strong>IT-314: Web Systems and Technologies</strong> (Academic
+              Year 2026&ndash;2027), this platform demonstrates how modern
+              digital systems can eliminate administrative bottlenecks and
+              simplify financial aid distribution.
+            </p>
+          </div>
+
+          <!-- Clean Flat Pills, Zero Bullet Dots -->
+          <div class="nexo-academic-badges">
+            <span class="nexo-academic-badge">Batangas State University</span>
+            <span class="nexo-academic-badge">CICS Alangilan Campus</span>
+            <span class="nexo-academic-badge">3rd Year BSIT</span>
+            <span class="nexo-academic-badge">Service Management</span>
+            <span class="nexo-academic-badge">IT-314 Final Requirement</span>
+            <span class="nexo-academic-badge">AY 2026&ndash;2027</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: FLAT CLOSING ADVERTISING CTA -->
+      <section class="nexo-closing-cta" aria-label="Get Started with NEXO">
+        <div class="nexo-cta-inner">
+          <span class="nexo-cta-eyebrow">Get Started Today</span>
+          <h2 class="nexo-cta-heading">
+            Ready to Modernize Your Scholarship Process?
+          </h2>
+          <p class="nexo-cta-subhead">
+            Whether you are an enrolled college student applying for financial
+            aid or a scholarship provider seeking an efficient grant workflow,
+            NEXO gets you started with zero paper queues.
+          </p>
+
+          <div class="nexo-cta-actions">
+            <button
+              type="button"
+              class="btn btn-primary nexo-cta-primary-btn"
+              id="bottom-register-btn"
+            >
+              <img
+                src="assets/register-icon.png"
+                alt=""
+                class="nexo-btn-icon"
+                aria-hidden="true"
+              />
+              <span>Create Your Account</span>
+            </button>
+            <a
+              href="provider-setup.html"
+              class="btn btn-secondary nexo-cta-secondary-btn"
+              id="bottom-provider-reg"
+            >
+              <img
+                src="assets/organization-icon.png"
+                alt=""
+                class="nexo-btn-icon"
+                aria-hidden="true"
+              />
+              <span>Register as Provider</span>
+            </a>
+          </div>
+
+          <p class="nexo-cta-signin-link-wrap">
+            Already registered?
+            <a href="#auth-screen" id="bottom-login-link"
+              >Sign In to Your Dashboard &uarr;</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. GLOBAL FOOTER -->
+    <footer class="global-footer">
+      <p>
+        Copyright 2026 Batangas State University &ndash; Alangilan Campus
+        &ndash; CICS
+      </p>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="credits.html">Credits</a>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <!-- 3. GLOBAL FOOTER -->
-  <footer class="global-footer">
-    <p>Copyright 2026 Batangas State University &ndash; Alangilan Campus &ndash; CICS</p>
-    <div class="footer-links">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="credits.html">Credits</a>
-    </div>
-  </footer>
-
-  <!-- 3. JAVASCRIPT -->
-  <script src="js/main.js"></script>
-  <script src="js/auth.js"></script>
-</body>
+    <!-- 3. JAVASCRIPT -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
 </html>
