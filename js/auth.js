@@ -102,8 +102,12 @@ function initLoginToggleAndSubmit() {
   const loginEmailLabel = document.getElementById("login-email-label");
   const loginPasswordInput = document.getElementById("password");
   const emailGroup = document.getElementById("email-group");
+  const passwordGroup =
+    document.getElementById("password-group") ||
+    (loginPasswordInput ? loginPasswordInput.closest(".input-group") : null);
   const emailIcon = document.querySelector("#email-group .input-icon");
   const emailError = document.getElementById("email-error");
+  const passwordError = document.getElementById("password-error");
   const togglePasswordBtn = document.getElementById("toggle-password");
 
   // Store per-role input drafts so switching roles never transfers credentials between contexts
@@ -119,6 +123,13 @@ function initLoginToggleAndSubmit() {
     loginEmailInput.addEventListener("input", () => {
       emailGroup.classList.remove("has-error", "input-error");
       emailError.style.display = "none";
+    });
+  }
+
+  if (loginPasswordInput && passwordGroup && passwordError) {
+    loginPasswordInput.addEventListener("input", () => {
+      passwordGroup.classList.remove("has-error", "input-error");
+      passwordError.style.display = "none";
     });
   }
 
@@ -143,12 +154,8 @@ function initLoginToggleAndSubmit() {
       // Clear any validation error state from the previous role context
       if (emailGroup) emailGroup.classList.remove("input-error", "has-error");
       if (emailError) emailError.style.display = "none";
-      const passwordGroup = loginPasswordInput
-        ? loginPasswordInput.closest(".input-group")
-        : null;
-      if (passwordGroup) {
-        passwordGroup.classList.remove("input-error", "has-error");
-      }
+      if (passwordGroup) passwordGroup.classList.remove("input-error", "has-error");
+      if (passwordError) passwordError.style.display = "none";
 
       // Reset password visibility mask when switching roles
       if (isRoleChange && loginPasswordInput && togglePasswordBtn) {
@@ -221,7 +228,11 @@ function initLoginToggleAndSubmit() {
         if (emailIcon) emailIcon.src = "assets/human-icon.png";
         if (emailError) {
           emailError.textContent =
-            "Access Denied: Only valid university emails (.edu.ph) are permitted for student login.";
+            "Please use your institutional university email ending in .edu.ph.";
+        }
+        if (passwordError) {
+          passwordError.textContent =
+            "Incorrect password. Please try again.";
         }
       } else {
         btnProvider.classList.add("active");
@@ -338,8 +349,39 @@ function initLoginToggleAndSubmit() {
       // Clear previous error states
       if (emailGroup) emailGroup.classList.remove("input-error", "has-error");
       if (emailError) emailError.style.display = "none";
-      const passwordGroup = loginPasswordInput ? loginPasswordInput.closest(".input-group") : null;
       if (passwordGroup) passwordGroup.classList.remove("input-error", "has-error");
+      if (passwordError) passwordError.style.display = "none";
+
+      if (!emailValue) {
+        if (emailGroup) emailGroup.classList.add("input-error", "has-error");
+        if (emailError) {
+          emailError.textContent = "Please enter your email address.";
+          emailError.style.display = "block";
+        }
+        if (loginEmailInput) loginEmailInput.focus();
+        return;
+      }
+
+      if (!passwordValue) {
+        if (passwordGroup) passwordGroup.classList.add("input-error", "has-error");
+        if (passwordError) {
+          passwordError.textContent = "Please enter your password.";
+          passwordError.style.display = "block";
+        }
+        if (loginPasswordInput) loginPasswordInput.focus();
+        return;
+      }
+
+      if (isStudent && !emailValue.endsWith(".edu.ph")) {
+        if (emailGroup) emailGroup.classList.add("input-error", "has-error");
+        if (emailError) {
+          emailError.textContent =
+            "Please use a valid institutional email address ending in .edu.ph.";
+          emailError.style.display = "block";
+        }
+        if (loginEmailInput) loginEmailInput.focus();
+        return;
+      }
 
       // 0. Load dynamic registered & admin-created accounts
       let userList = [];
@@ -411,9 +453,10 @@ function initLoginToggleAndSubmit() {
         if (emailGroup) emailGroup.classList.add("input-error", "has-error");
         if (emailError) {
           emailError.textContent =
-            "Access Denied: Account not found. Only registered and admin-created accounts can log in.";
+            "No account found with this email address. Please check your email or register.";
           emailError.style.display = "block";
         }
+        if (loginEmailInput) loginEmailInput.focus();
         return;
       }
 
@@ -422,7 +465,7 @@ function initLoginToggleAndSubmit() {
         if (emailGroup) emailGroup.classList.add("input-error", "has-error");
         if (emailError) {
           emailError.textContent =
-            "Access Denied: This account has been banned by the administrator.";
+            "This account has been deactivated. Please contact support for assistance.";
           emailError.style.display = "block";
         }
         return;
@@ -433,7 +476,7 @@ function initLoginToggleAndSubmit() {
         if (emailGroup) emailGroup.classList.add("input-error", "has-error");
         if (emailError) {
           emailError.textContent =
-            "Account Mismatch: This account is a Provider/Admin. Please select the Provider tab to log in.";
+            "This account is registered as a Scholarship Provider. Please switch to the Provider tab to log in.";
           emailError.style.display = "block";
         }
         return;
@@ -443,7 +486,7 @@ function initLoginToggleAndSubmit() {
         if (emailGroup) emailGroup.classList.add("input-error", "has-error");
         if (emailError) {
           emailError.textContent =
-            "Account Mismatch: This account is a Student. Please select the Student tab to log in.";
+            "This account is registered as a Student. Please switch to the Student tab to log in.";
           emailError.style.display = "block";
         }
         return;
@@ -455,11 +498,18 @@ function initLoginToggleAndSubmit() {
         (matchedUser.role === "student" ? "password123" : "admin");
 
       if (passwordValue !== expectedPassword) {
+        // Clear any email box error so the error strictly appears on the password box
+        if (emailGroup) emailGroup.classList.remove("input-error", "has-error");
+        if (emailError) emailError.style.display = "none";
+
         if (passwordGroup) passwordGroup.classList.add("input-error", "has-error");
-        if (emailError) {
-          emailError.textContent =
-            "Incorrect password. Please verify your credentials or check the Admin Panel.";
-          emailError.style.display = "block";
+        if (passwordError) {
+          passwordError.textContent =
+            "Incorrect password. Please try again.";
+          passwordError.style.display = "block";
+        }
+        if (loginPasswordInput) {
+          loginPasswordInput.focus();
         }
         return;
       }
@@ -752,7 +802,7 @@ function initRegisterPage() {
       showError(
         groupEmail,
         errorEmail,
-        "Access Denied: Only valid university emails (.edu.ph) are permitted.",
+        "Student registration requires a valid university email address ending in .edu.ph.",
       );
       isValid = false;
     }

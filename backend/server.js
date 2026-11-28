@@ -526,27 +526,27 @@ async function handleRequest(req, res) {
       if (!matchedUser) {
         return sendJson(res, 404, {
           success: false,
-          error: "Account not found. Only registered accounts can log in.",
+          error: "No account found with this email address. Please check your email or register.",
         });
       }
       if (matchedUser.status === "banned") {
         return sendJson(res, 403, {
           success: false,
-          error: "This account has been suspended by the administrator.",
+          error: "This account has been deactivated. Please contact support for assistance.",
         });
       }
       if (requestedRole && matchedUser.role !== requestedRole) {
         if (!(matchedUser.role === "admin")) {
           return sendJson(res, 403, {
             success: false,
-            error: `This email is registered as a ${matchedUser.role} account. Please switch tabs.`,
+            error: `This email is registered as a ${matchedUser.role} account. Please switch to the ${matchedUser.role} tab to sign in.`,
           });
         }
       }
       if (String(matchedUser.password || "") !== password) {
         return sendJson(res, 401, {
           success: false,
-          error: "Incorrect password. Please verify your credentials.",
+          error: "Incorrect password. Please try again.",
         });
       }
 
@@ -1934,7 +1934,7 @@ async function handleRequest(req, res) {
         if (role === "student" && !email.endsWith(".edu.ph")) {
           return sendJson(res, 400, {
             success: false,
-            error: "Access Denied: Student accounts must use an institutional @*.edu.ph email address.",
+            error: "Student accounts must use an institutional @*.edu.ph email address.",
           });
         }
 

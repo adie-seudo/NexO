@@ -1091,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (activeRoleSelection === "student" && !email.endsWith(".edu.ph")) {
         showToast(
-          "Access Denied: Student accounts must use an institutional @*.edu.ph email address.",
+          "Student accounts must use an institutional @*.edu.ph email address.",
           true,
         );
         if (inputUserEmail) inputUserEmail.focus();

@@ -468,13 +468,13 @@ class NexoHandler(BaseHTTPRequestHandler):
                 return self._send_json(400, {"success": False, "error": "Email and password are required."})
             matched = next((u for u in data.get("users", []) if (u.get("email") or "").strip().lower() == email), None)
             if not matched:
-                return self._send_json(404, {"success": False, "error": "Account not found. Only registered accounts can log in."})
+                return self._send_json(404, {"success": False, "error": "No account found with this email address. Please check your email or register."})
             if matched.get("status") == "banned":
-                return self._send_json(403, {"success": False, "error": "This account has been suspended by the administrator."})
+                return self._send_json(403, {"success": False, "error": "This account has been deactivated. Please contact support for assistance."})
             if req_role and matched.get("role") != req_role and matched.get("role") != "admin":
-                return self._send_json(403, {"success": False, "error": f"This email is registered as a {matched.get('role')} account. Please switch tabs."})
+                return self._send_json(403, {"success": False, "error": f"This email is registered as a {matched.get('role')} account. Please switch to the {matched.get('role')} tab to sign in."})
             if str(matched.get("password") or "") != password:
-                return self._send_json(401, {"success": False, "error": "Incorrect password. Please verify your credentials."})
+                return self._send_json(401, {"success": False, "error": "Incorrect password. Please try again."})
             safe_user = {k: v for k, v in matched.items() if k != "password"}
             return self._send_json(200, {"success": True, "user": safe_user})
 

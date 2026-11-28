@@ -122,12 +122,11 @@
             </div>
             <!-- Hidden Error Message -->
             <p class="error-text" id="email-error">
-              Access Denied: Only valid university emails (.edu.ph) are
-              permitted for student registration.
+              Please enter a valid email address.
             </p>
 
             <!-- Password -->
-            <div class="input-group">
+            <div class="input-group" id="password-group">
               <img
                 src="assets/password-icon.png"
                 alt="Password"
@@ -159,6 +158,10 @@
                 </svg>
               </div>
             </div>
+            <!-- Hidden Password Error Message -->
+            <p class="error-text" id="password-error">
+              Incorrect password. Please try again.
+            </p>
 
             <button type="submit" class="auth-submit" id="login-submit-btn">
               Log In
